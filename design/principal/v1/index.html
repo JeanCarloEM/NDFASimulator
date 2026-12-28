@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- NDFASimulator · JeanCarloEM.com · CC BY-SA 4.0+ / LGPL 3+ · github.com/JeanCarloEM/NDFASimulator · RCF principal P4–P11 · protótipo FT-004 -->
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratório · NDFASimulator</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="lab.css"></head>
+<body><header><nav><b class="brand"><svg viewBox="0 0 100 100" aria-hidden="true" class="symbol"><path fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" d="M12 50H28C49 50 41 21 58 21M28 50C49 50 41 79 64 79"/><circle fill="currentColor" cx="12" cy="50" r="12"/><circle fill="currentColor" cx="75" cy="79" r="14"/><circle fill="none" stroke="var(--accent,currentColor)" stroke-width="10" cx="77" cy="21" r="16"/><circle cx="77" cy="21" r="5" fill="var(--accent,currentColor)"/></svg><span>NDFA<span>Simulator</span></span></b><div class="row"><a href="marca.html">Marca</a><button id="theme">Tema escuro</button><button id="help">Guia</button></div></nav></header>
+<main>
+<div class="row intro"><div><small>Laboratório &nbsp; / &nbsp; Protótipo v1</small><h1>Simular autômato</h1></div>
+<label>Exemplo<select id="preset"><option>Começa em 1 e termina em 0</option><option>Paridade de zeros e uns</option><option>Moeda brasileira</option><option>E-mail didático</option><option>Fecho ε</option><option>Criar do zero</option></select></label></div>
+<div class="layout">
+<section class="edit"><h2>Definição</h2><label>Alfabeto<input id="sigma" value="01" autocomplete="off"></label>
+<div class="row chips"><button>ε</button><button>Δ</button><button>α</button><button>ω</button><button id="apply">Aplicar</button></div>
+<div class="row"><h3>Transições</h3><button id="add">+ Estado</button></div>
+<div class="scroll" id="matrix"></div>
+<p class="note">Escolha um início e marque os finais. Separe destinos por vírgula. Vazio indica ausência de transição.</p><button id="restore">Restaurar exemplo</button></section>
+<div class="workspace">
+<section><div class="row"><h2>Diagrama</h2><b id="kind"></b></div>
+<div id="plot" class="scroll"></div>
+<div class="row key"><span>→ Inicial</span><span>◎ Final</span><span>● Ativo</span><span>┄ Via ε</span></div></section>
+<section><div class="row input"><label>Palavra de entrada<input id="word" value="1010" autocomplete="off" placeholder="Vazia (ε)"></label><button id="empty">Vazia</button><wa-button id="run">Simular</wa-button></div>
+<div id="examples" class="row"></div><div id="msg" role="status"></div>
+<div id="trace"><div class="row" id="steps"></div><div class="row controls"><button id="reset">Início</button><button id="prev">Anterior</button><strong id="count"></strong><button id="next">Próximo</button><button id="last">Fim</button></div>
+<details><summary>Histórico de estados</summary><div id="history"></div></details></div></section>
+</div></div>
+<footer>Principal · desenvolvimento com IA &nbsp; / &nbsp; <a href="../../../docs/legado.html">Legado de 2017 sem IA ou agentes ↗</a><p>Simulação ilustrativa com roteiros fixos. Use os exemplos sugeridos para explorar os resultados.</p></footer>
+</main>
+<dialog><form method="dialog"><button style="float:right">Fechar</button></form><h2>Guia rápido</h2><p>Um autômato lê uma palavra símbolo por símbolo. Para aceitar, ao menos um estado ativo precisa ser final ao terminar a leitura.</p>
+<h3>1 · Descreva a máquina</h3>Em cada linha, indique os destinos para cada símbolo. Um AFD permite no máximo um destino por símbolo. Um AFND também pode seguir vários caminhos e transições espontâneas.
+<h3>2 · Escolha as colunas</h3>ε muda de estado sem consumir entrada. O fecho inclui todos os estados assim alcançáveis. Δ representa dígitos de 0 a 9, α letras latinas sem acentos e ω ambos. O literal tem prioridade, depois a classe específica e por último ω.
+<h3>3 · Confira o percurso</h3>Experimente 10 e 11 no primeiro modelo. Selecione uma posição para rever os estados. O conjunto ∅ significa que nenhum caminho continua. No exemplo de paridade, tanto a quantidade de zeros quanto a de uns precisa ser par. Os exemplos de moeda e e-mail têm fins didáticos.
+<p>Jean Carlo EM · <a href="../../../README.md">Projeto e licenças</a></p></dialog>
+<script src="lab.js"></script></body></html>
