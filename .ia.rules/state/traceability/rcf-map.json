@@ -288,6 +288,87 @@
       "sentenceSha256": "eb916fae0ea5f2728f9b93531c2bad7d31ed2ead7a5e1760c1939c6317d27571",
       "state": "pending",
       "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/principal/core/index.ts",
+        "src/principal/ui/index.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-009",
+      "id": "afcbf6340cdfa313d6e62f82",
+      "line": 74,
+      "rcf": "_RCF/principal/RCF.md",
+      "sentenceSha256": "6f4eb823445fa1d36b32962a661e836e6e715e0cfcb230caecd442fdebb7980c",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/principal/contracts/index.ts"
+      ],
+      "commit": "",
+      "ft": "FT-009",
+      "id": "e744c44daa042d75376d170f",
+      "line": 76,
+      "rcf": "_RCF/principal/RCF.md",
+      "sentenceSha256": "932ca4eb4762e49c9c6d00d68a27790279946adbe088a9373d50f0c5930fdac5",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/principal/integration/index.ts"
+      ],
+      "commit": "",
+      "ft": "FT-009",
+      "id": "94dea1ac37721b1027178eb8",
+      "line": 78,
+      "rcf": "_RCF/principal/RCF.md",
+      "sentenceSha256": "3dae4f06f101b5678fd3c6b49862be92284290c35175f914870588f0f92e040d",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/principal/contracts/index.ts",
+        "src/principal/core/index.ts"
+      ],
+      "commit": "",
+      "ft": "FT-009",
+      "id": "d5c263fc3b6722a03618275c",
+      "line": 80,
+      "rcf": "_RCF/principal/RCF.md",
+      "sentenceSha256": "568c99446ed7eee25b70f451dc50a75f6e3320847f5e6944dab5f33469c571a1",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/principal/integration/index.ts",
+        "src/principal/ui/index.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-009",
+      "id": "5998480ba8eedc270878fcbf",
+      "line": 82,
+      "rcf": "_RCF/principal/RCF.md",
+      "sentenceSha256": "22c249d39bf3b709f413f31b06d1ceea5bf121569428cde38e478a36ca4cf476",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/principal/tests/integration.test.ts"
+      ],
+      "commit": "",
+      "ft": "FT-009",
+      "id": "d272034b52d8b4142627ad55",
+      "line": 86,
+      "rcf": "_RCF/principal/RCF.md",
+      "sentenceSha256": "255c381dfaa7e5ef970e2a987ca867583d9f536254282a5dd6c7cbdcce823c33",
+      "state": "pending",
+      "syncCommit": ""
     }
   ]
 }
