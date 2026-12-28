@@ -1,0 +1,1 @@
+É necessário que o gráfico demonstre cada aresta, o tipo de conexão, mesmo quando ela fora para o próprio nó. O uso de uma mesma aresta para representar múltiplos origem destino iguais pode ser usada se diminuir a densidade do gráfico.
