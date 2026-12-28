@@ -3,3 +3,49 @@
 ## Publicação
 
 P0. O site DEVE servir a principal em docs/index.html por padrão e o legado por escolha em docs/legado.html, com retorno direto, domínio preservado, navegação acessível, identificação de manutenção ativa com IA e declaração da criação integral do legado sem IA ou agentes. Cada página carrega somente sua edição. As árvores principal/ e legado/ sob docs são independentes e começam com os mesmos arquivos de f624c65, exceto o CNAME comum. A navegação externa ao simulador explicita a autoria sem modificar a implementação congelada. [6e006e5]
+
+## Finalidade e arquitetura
+
+Estudantes constroem autômatos finitos e explicam por que uma palavra pertence ou não à linguagem. Docentes demonstram ramificações e ε sem depender de servidor. Os itens seguintes são o destino da reimplementação, ainda não disponível na base de transição P0.
+
+P1. Toda lógica do domínio DEVE residir em src/principal/core, TypeScript estrito puro sem imports externos, DOM, I/O ou estado global. A entrada é uma descrição de estados, inicial, finais, colunas, destinos e palavra. A saída é diagnóstico localizado ou classificação, veredito, motivo, posição e sequência de conjuntos ativos. Repetir a chamada com as mesmas entradas produz saída idêntica sem mutação. [PENDENTE-CODIGO]
+
+P2. O núcleo DEVE implementar manualmente leitura de símbolos, validação, conversão decimal, busca, deduplicação, classificação, fecho, transição e decisão. São permitidos laços, condições, funções próprias, aritmética, comparações, booleanos, índices, length, charCodeAt, arrays e registros simples como memória. Ficam vedados regex inclusive literais, motores equivalentes, parsers, JSON, eval, parseInt, coerção numérica de texto, coleções prontas de busca ou unicidade e métodos de strings ou vetores que substituam qualquer etapa. Testes isolados e inspeção das dependências e chamadas do código emitido verificam a fronteira. [PENDENTE-CODIGO]
+
+P3. A apresentação em src/principal/ui DEVE usar TypeScript, TSX, HTML e SCSS compilados para JS e CSS vanilla estáticos em docs/principal. Componentes prontos, ícones e APIs de plataforma ficam restritos à apresentação, eventos e acessibilidade. A UI entrega os dados ao núcleo sem calcular resultados ou validar regras. Dependências de compilação ficam fora da entrega. A principal não importa arquivos do legado. Funciona em subcaminho do Pages, sem backend, telemetria, envio de entradas ou CDN obrigatória. [PENDENTE-CODIGO]
+
+## Modelo e algoritmo
+
+P4. O editor DEVE aceitar um ou mais estados q0…qn com inicial único selecionável, zero ou mais finais e colunas editáveis. Alfabeto vazio admite apenas ε ou nenhuma transição. Um literal é um ponto de código Unicode, sem normalização ou descarte de espaço. Rejeitar substituto UTF-16 isolado, coluna repetida e ε literal na palavra. Reservar ε para transição espontânea, Δ para 0–9, α para A–Z ou a–z e ω para a união. Usar a primeira coluna aplicável na ordem literal, classe específica, ω, mesmo se a célula estiver vazia. [PENDENTE-CODIGO]
+
+P5. Cada célula DEVE aceitar vazio como conjunto vazio ou índices decimais ASCII separados por vírgulas, com espaços externos opcionais por índice. Acumular dígitos verificando o limite antes de multiplicar. Rejeitar negativos, fragmentos vazios, lixo e referências inexistentes com linha, coluna e correção. Tratar 10 como um único índice e reduzir duplicatas. Classificar como AFND se houver arco ε ou múltiplos destinos distintos, senão AFD, indicando parcial se faltar destino para alguma coluna consumível. [PENDENTE-CODIGO]
+
+P6. A execução DEVE iniciar no fecho ε do inicial, inclusive para palavra vazia. Para cada símbolo reunir todos os destinos dos ativos e fechar novamente. Usar fila indexada e marca visitada por estado em cada fecho, sem recursão e sem enumerar caminhos. Registrar índice em pontos de código, símbolo, destinos diretos, acréscimos ε e ativos em ordem de índice. Fora do alfabeto ou conjunto vazio encerra em rejeição no primeiro passo impossível. Aceitar apenas após consumo completo com interseção não vazia entre ativos e finais. Falha na definição não é rejeição da palavra. [PENDENTE-CODIGO]
+
+## Experiência e aceite
+
+P7. A interface DEVE oferecer criação manual, adição de estado, edição de destinos, inicial e finais, atalhos das quatro colunas especiais, modelos de e-mail didático, moeda brasileira, começa em 1 e termina em 0 e paridade de zeros e uns. Preservar células compatíveis ao ampliar o alfabeto, confirmar descarte de edição ao substituir o modelo e invalidar somente o resultado obsoleto. Disponibilizar instruções em português, exemplos, autoria, licenças, distinção das edições e retorno. [PENDENTE-CODIGO]
+
+P8. O laboratório DEVE permitir executar uma palavra inclusive vazia, reiniciar e navegar em ambos os sentidos pelo histórico sem recalcular. Sincronizar símbolo, grafo direcionado com laços, inicial, finais e ativos, tabela textual e explicação do motivo, diferenciando ε. Desabilitar extremos, impedir envio duplo, manter dados após erro e permitir correção e nova tentativa no campo afetado. [PENDENTE-CODIGO]
+
+P9. A UI DEVE atender WCAG 2.2 AA, temas claro e escuro, teclado e toque, foco visível e anúncio de resultados. De 320 px até desktop, sem rolagem horizontal da página, permitir rolagem localizada de tabelas e grafos, com texto equivalente. Validar zoom de 200%, Chrome Android e navegadores desktop atuais. A execução longa deve indicar andamento e permitir cancelamento sem perder a edição. [PENDENTE-CODIGO]
+
+P10. Após aprovação da identidade, a principal DEVE usar símbolo quadrado e assinatura tipográfica do manual aprovado, em cor, preto, branco e cinza. Entregar vetores, modelos 3D e imagens raster após confirmação dos formatos. Gerar favicon 16/32, ícones 180/192/512, símbolo e assinatura com larguras 512/1024/2048 proporcionais, título, descrição, URL canônica, Open Graph, cartões sociais e dados estruturados WebApplication com logo e image. Verificar URLs absolutas, MIME, dimensões e texto alternativo. Não modificar o legado. [PENDENTE-CODIGO]
+
+## Casos mínimos de homologação
+
+| Caso | Resultado exigido |
+|---|---|
+| q0 inicial e final, sem arcos, palavra vazia | aceita no passo zero |
+| ε de q0 a q1 final e de volta | aceita vazio, visita cada estado uma vez |
+| q0 por a para 0,1 e q1 final | a aceita com ambos ativos |
+| 1 literal vazio e Δ para final | 1 rejeitada, 2 aceita |
+| Destinos 1,1 e 10 com onze estados | únicos, AFD se não houver outra ramificação |
+| 1,,2 ou índice fora do domínio | bloqueio com foco, nenhum veredito |
+| Coluna 🐙, um arco até final | um consumo |
+| Binário 10, 11, 1x | aceita, rejeita, rejeita na posição 2 |
+| Paridade 0011 e 01 | aceita e rejeita |
+| Moeda 12,34 e 12,3 | aceita e rejeita |
+| E-mail a1@b2.co e a1@ | aceita e rejeita, sem prometer validação de endereços reais |
+
+Medir simulação de cadeia ε cíclica com 10 mil estados e modelo binário com 10 mil símbolos. Registrar tempo, memória e dispositivo. O custo por fecho é limitado pelos estados e arcos visitados, sem duplicação por ramo. Separar custo do histórico e desenho. Comparar quatro modelos com a base de transição e justificar divergências pelos itens P4–P6.
