@@ -1,0 +1,5 @@
+newmtl base
+Kd 0.0667 0.1569 0.2588
+
+newmtl anel
+Kd 0 0.4745 0.4196

@@ -1,22 +1,107 @@
 <!doctype html>
-<!-- NDFASimulator · JeanCarloEM.com · SPDX-License-Identifier: MPL-2.0 · https://www.mozilla.org/MPL/2.0/ · Fontes: https://github.com/JeanCarloEM/NDFASimulator · github.com/JeanCarloEM/NDFASimulator · RCF principal P0 -->
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NDFASimulator · Simulador de autômatos finitos</title>
-  <style>
-    body { margin:0; height:100vh; height:100dvh; display:flex; flex-direction:column; font: 0.94rem/1.45 system-ui; color:white; background:#102338 }
-    nav { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.4rem 1rem; padding:.6rem 3vw }
-    a { color:#9ef3eb; padding:.35rem 0 }
-    iframe { border:0; width:100%; flex:1; min-height:0; background:white }
-  </style>
+<!-- NDFASimulator · JeanCarloEM.com · SPDX-License-Identifier: MPL-2.0 · https://www.mozilla.org/MPL/2.0/ · https://github.com/JeanCarloEM/NDFASimulator · P1–P27 · FT-005 -->
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratório de autômatos · NDFASimulator</title>
+<link rel="stylesheet" href="principal/lab.css"><meta name="description" content="Crie e simule autômatos finitos determinísticos e não determinísticos. Explore transições ε, acompanhe cada passo no grafo e teste suas próprias palavras.">
+<link rel="canonical" href="https://ndfasimulator.jcem.pro/">
+<link rel="icon" type="image/png" sizes="16x16" href="principal/marca/icone-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="principal/marca/icone-32.png">
+<link rel="apple-touch-icon" type="image/png" sizes="180x180" href="principal/marca/icone-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="principal/marca/icone-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="principal/marca/icone-512.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://ndfasimulator.jcem.pro/">
+<meta property="og:title" content="NDFASimulator · Laboratório de autômatos">
+<meta property="og:description" content="Crie e simule autômatos finitos determinísticos e não determinísticos. Explore transições ε, acompanhe cada passo no grafo e teste suas próprias palavras.">
+<meta property="og:image" content="https://ndfasimulator.jcem.pro/principal/marca/social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NDFASimulator com símbolo de dois caminhos e um estado final">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NDFASimulator · Laboratório de autômatos">
+<meta name="twitter:description" content="Crie e simule autômatos finitos determinísticos e não determinísticos. Explore transições ε, acompanhe cada passo no grafo e teste suas próprias palavras.">
+<meta name="twitter:image" content="https://ndfasimulator.jcem.pro/principal/marca/social.png">
+<meta name="twitter:image:alt" content="Símbolo e nome do NDFASimulator">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "NDFASimulator",
+  "url": "https://ndfasimulator.jcem.pro/",
+  "inLanguage": "pt-BR",
+  "description": "Crie e simule autômatos finitos determinísticos e não determinísticos. Explore transições ε, acompanhe cada passo no grafo e teste suas próprias palavras.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "JavaScript",
+  "isAccessibleForFree": true,
+  "license": "https://www.mozilla.org/MPL/2.0/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://ndfasimulator.jcem.pro/principal/marca/simbolo-cor-2048.png",
+    "width": 2048,
+    "height": 2048,
+    "caption": "Símbolo do NDFASimulator"
+  },
+  "image": [
+    "https://ndfasimulator.jcem.pro/principal/marca/simbolo-cor-512.png",
+    "https://ndfasimulator.jcem.pro/principal/marca/simbolo-cor-1024.png",
+    "https://ndfasimulator.jcem.pro/principal/marca/simbolo-cor-2048.png",
+    "https://ndfasimulator.jcem.pro/principal/marca/assinatura-cor-512.png",
+    "https://ndfasimulator.jcem.pro/principal/marca/assinatura-cor-1024.png",
+    "https://ndfasimulator.jcem.pro/principal/marca/assinatura-cor-2048.png"
+  ]
+}
+</script>
 </head>
-<body>
-  <nav aria-label="Edições">
-    <span><strong>Principal</strong> — Mantida, implementada e evoluída com IA a partir do simulador de 2017.</span>
-    <a href="legado.html">Abrir legado de 2017 · sem IA ou agentes</a>
-  </nav>
-  <iframe title="Simulador principal de autômatos finitos" src="principal/index.html"></iframe>
-</body>
-</html>
+<body><header><nav><b class="brand"><svg viewBox="0 0 100 100" aria-hidden="true" class="symbol"><path fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" d="M12 50H28C49 50 41 21 58 21M28 50C49 50 41 79 64 79"/><circle fill="currentColor" cx="12" cy="50" r="12"/><circle fill="currentColor" cx="75" cy="79" r="14"/><circle fill="none" stroke="var(--accent,currentColor)" stroke-width="10" cx="77" cy="21" r="16"/><circle cx="77" cy="21" r="5" fill="var(--accent,currentColor)"/></svg><span>NDFA<span>Simulator</span></span></b><div class="row">
+<button id="help" data-icon="book">Guia</button>
+<button id="theme" aria-label="Ativar tema escuro" type="button"></button></div></nav></header>
+<main>
+<div class="row intro"><div><small>Laboratório de autômatos</small>
+<h1 id="title"></h1><p id="goal"></p></div>
+<div class="row"><button id="edit" data-icon="table">Editar tabela</button><button class="primary" id="browse" data-icon="grid">Exemplos</button></div></div>
+<div class="layout">
+<section id="panel">
+<div class="row tools"><div class="row"><b id="kind"></b><span id="size"></span><button id="group" hidden>Agrupar setas</button></div>
+<div class="row"><form id="find"><label for="query">q</label><input id="query" inputmode="numeric" placeholder="0" aria-label="Número do estado"><button data-icon="search" aria-label="Localizar estado" title="Localizar estado"></button></form>
+<button id="local" aria-pressed="false" data-icon="near">Vizinhança</button><button id="expand" data-icon="expand" title="Expandir ou recolher" aria-label="Expandir ou recolher"></button></div></div>
+<div id="map"><div id="cy" tabindex="0" role="region" aria-label="Grafo. Setas deslocam, mais e menos ampliam e reduzem. Use a busca para consultar um estado."></div>
+<div class="row floating"><button id="minus" data-icon="minus" aria-label="Reduzir"></button><button id="fit" title="Ajustar à tela" aria-label="Ajustar à tela" data-icon="fit"></button><button id="plus" data-icon="plus" aria-label="Ampliar"></button></div>
+<button id="center" data-icon="center">Ativos</button>
+</div>
+<div class="row legend"><span id="totals" role="status" hidden></span><span>→ Inicial</span><span>◎ Final</span><span><i></i> Ativo</span><span>┄ ε sem consumo</span><span id="common" hidden>Todas as transições leem “a”</span><span id="scope"></span></div>
+<div id="inspect" role="status" tabindex="-1" hidden></div>
+<div id="summary"></div><div id="player">
+<div id="steps" class="row" aria-label="Posições da palavra"></div>
+<input id="seek" type="range" min="0" aria-label="Ir ao passo">
+<div class="row playback">
+<div class="row"><button id="reset" data-icon="first" aria-label="Início" title="Início"></button><button id="prev" data-icon="prev" aria-label="Anterior" title="Anterior"></button><button class="primary" id="animate" data-icon="play" aria-label="Reproduzir" title="Reproduzir"></button><button id="next" data-icon="next" aria-label="Próximo" title="Próximo"></button><button id="last" data-icon="last" aria-label="Fim" title="Fim"></button></div>
+<strong id="count"></strong><select id="speed" aria-label="Velocidade de reprodução"><option value="2400">0,5×</option><option selected value="1200">1×</option><option value="600">2×</option></select></div>
+</div></section>
+<aside>
+<section class="try"><label for="word">Palavra de entrada</label><div class="row"><input id="word" autocomplete="off" placeholder="Vazia (ε)"><wa-button id="run">Simular</wa-button></div><div id="examples" class="row"></div></section>
+<section class="lesson"><progress id="progress" aria-label="Calculando percurso" hidden></progress><small id="state"></small><div aria-live="polite" aria-atomic="true" id="msg"></div>
+<div id="events"></div><button id="history" data-icon="history">Ver histórico</button></section>
+</aside>
+</div>
+<footer><label class="follow"><input type="checkbox" id="autoTheme" checked> Seguir tema do sistema</label><span>Edição principal · mantida, implementada e evoluída com IA</span>
+<a href="legado.html">Legado de 2017 · criado sem auxílio ou intervenção de IA ou agentes ↗</a><a href="principal/marca/manual.html">Identidade</a></footer>
+</main>
+<dialog id="catalog"><form method="dialog"><button>Fechar</button></form><h2>Escolha um exemplo</h2><div id="options"></div></dialog>
+<dialog id="editor"><form method="dialog"><button>Voltar</button></form><h2>Definir a máquina</h2>
+<label for="sigma">Alfabeto e transições ε</label><input id="sigma" autocomplete="off"><div class="row chips"><button>ε</button><button>Δ</button><button>α</button><button>ω</button><button id="apply">Aplicar</button></div>
+<p>Escolha um início e marque os finais. Separe destinos por vírgula. Deixe em branco se não houver transição.</p>
+<div class="scroll" id="matrix"></div><div class="row"><button id="backrows">Anteriores</button><span id="page"></span><button id="morerows">Seguintes</button></div>
+<p id="hint" role="status"></p><div class="row"><button id="add">+ Estado</button><button id="restore">Restaurar exemplo</button><button class="primary" id="check">Aplicar tabela</button></div></dialog>
+<dialog id="log"><form method="dialog"><button>Fechar</button></form><h2>Histórico</h2><p>Cada linha mostra o símbolo lido e os estados alcançados. Selecione uma linha para rever o passo.</p><div id="records"></div><div class="row"><button id="earlier">Anteriores</button><button id="later">Seguintes</button></div></dialog>
+<dialog id="guide"><form method="dialog"><button>Fechar</button></form><h2>Como ler o grafo</h2>
+<h3>1 · Comece na seta</h3><p>Um estado guarda o que a máquina sabe até aqui. Um estado ativo indica onde ela pode estar após a leitura até este ponto. A seta de entrada marca o início. O círculo duplo marca um estado final. Chegar a ele antes de ler tudo ainda não garante a aceitação.</p>
+<h3>2 · Siga os símbolos</h3><p>Leia a palavra da esquerda para a direita. O rótulo da seta indica o que ler. Um laço volta ao mesmo estado. Cada seta representa uma transição. Para reduzir a quantidade de setas entre os mesmos estados, escolha <b>Agrupar setas</b>. “0 ou 1” indica duas alternativas, das quais se lê apenas uma por passo. Use <b>Separar setas</b> para ver cada uma novamente. A seta tracejada ε não consome símbolo. Selecione uma seta para ver a condição ou procure o número do estado e use Tab e Enter para escolher a ligação.</p>
+<h3>3 · Compare os caminhos</h3><p>Em um autômato finito determinístico (AFD), cada estado tem no máximo um destino por símbolo. Em um autômato finito não determinístico (AFND), o mesmo símbolo pode levar a vários destinos. Acompanhe todos os caminhos possíveis ao mesmo tempo. Um caminho sem saída termina, mas os outros continuam.</p>
+<h3>4 · Confira o último passo</h3><p>A palavra é aceita se, depois da leitura completa, ao menos um estado ativo for final. A palavra vazia (ε) não contém símbolos. Verifique os estados alcançáveis sem ler nada. ∅ indica que nenhum estado continua ativo.</p>
+<h3>Atalhos e símbolos</h3><p>Δ indica dígitos de 0 a 9. α indica letras de A a Z, maiúsculas ou minúsculas. ω inclui ambos. O símbolo literal tem prioridade, seguido da classe específica e de ω.</p>
+<p>Selecione um estado ou procure seu número. Vizinhança mostra as ligações diretas. Ativos retorna à leitura. No grafo, use as setas para mover e + ou − para o zoom. Escape fecha a vista ampliada.</p>
+<a href="https://github.com/JeanCarloEM/NDFASimulator#licenciamento--licensing">Jean Carlo EM · Projeto e licenças</a></dialog>
+<script src="principal/lab.js"></script></body></html>

@@ -1,12 +1,18 @@
 # NDFASimulator
 
-[Simulador principal](https://ndfasimulator.jcem.pro/) · [Legado 0.221](https://ndfasimulator.jcem.pro/legado.html) · [Laboratório v2](design/principal/v2/README.md) · [Marca v1](design/principal/v1/marca.html)
+[Simulador principal](https://ndfasimulator.jcem.pro/) · [Legado 0.221](https://ndfasimulator.jcem.pro/legado.html) · [Manual da marca](https://ndfasimulator.jcem.pro/principal/marca/manual.html) · [Arquivos da marca](docs/principal/marca)
 
-A edição principal é mantida, implementada e evoluída com IA. A publicação inicial usa uma cópia independente da versão de 2017. A nova interface e o núcleo em TypeScript aguardam aprovação. O legado conserva o trabalho original, criado sem qualquer ajuda de IA ou agentes.
+A edição principal é implementada, mantida e evoluída com IA. O [legado](docs/legado) conserva a implementação de 2017, criada sem auxílio ou intervenção de IA ou agentes.
 
-Em um navegador com JavaScript e acesso às CDNs, escolha **Bit inicia 1 e termina 0**, informe `10` e clique no controle ao lado da palavra. Compare com `11`. Recarregue antes de trocar entre os dois modelos binários para evitar acúmulo de estados na versão atual.
+Comece com **Começa em 1 e termina em 0**. Compare `10` com `11`. Avance um símbolo por vez e observe quais caminhos continuam ativos. Em **Exemplos**, experimente o ciclo ε com a palavra vazia ou busque q999 no modelo de mil estados. Use **Editar tabela** para mudar a máquina e **Guia** para consultar a notação.
 
-The AI-assisted main edition initially ships an independent copy of the 2017 simulator. The original legacy application was developed entirely without AI or agents. Reload before switching between the two binary presets.
+The main edition is implemented and maintained with AI. Try `10` and `11` in the first example and compare active states step by step. The 2017 legacy edition was developed entirely without AI or agents.
+
+## Desenvolvimento
+
+Na pasta [src/principal](src/principal), execute `npm ci`, `npm run check`, `npm test`, `npm run build` e `npm run verify` com Node.js 22.21+ e Chrome. Sirva `preview/` por HTTP para testar localmente. A distribuição estática usa apenas `preview/index.html` e `preview/principal/`. Preserve o CNAME, a página de acesso ao legado e o diretório legado.
+
+O [núcleo comentado](src/principal/core/index.ts) executa a máquina sem bibliotecas. A [interface](src/principal/ui) usa Cytoscape.js, Web Awesome e Font Awesome. A [integração](src/principal/integration) conecta as partes pelo [contrato versionado](src/principal/contracts/index.ts) e executa cada simulação em um Web Worker.
 
 [RCF](RCF.md) delimita os contratos das duas edições. [AGENTS.md](AGENTS.md) orienta a manutenção com Axiotrel. Para verificar a governança, use Node.js 24+, npm e `npm run update:agents -- --check`. O site estático é servido de `master/docs`.
 
@@ -38,9 +44,9 @@ The project was entirely conceived and implemented in 2017, without artificial-i
 
 ## Licenciamento · Licensing
 
-**Principal** — O código próprio novo segue a [Mozilla Public License 2.0 (MPL-2.0)](https://www.mozilla.org/MPL/2.0/). Consulte [P12 do RCF](_RCF/principal/RCF.md#licenciamento-da-edição-principal) e o [código-fonte](https://github.com/JeanCarloEM/NDFASimulator). A cópia transitória do simulador de 2017, os modelos históricos e os componentes de terceiros mantêm suas licenças de origem.
+**Principal** — O código próprio novo segue a [Mozilla Public License 2.0 (MPL-2.0)](https://www.mozilla.org/MPL/2.0/). Consulte [P12 do RCF](_RCF/principal/RCF.md#licenciamento-da-edição-principal) e o [código-fonte](https://github.com/JeanCarloEM/NDFASimulator). Os modelos históricos e os componentes de terceiros mantêm suas licenças de origem.
 
-**Main edition** — New first-party code is licensed under MPL-2.0. The transitional copy of the 2017 simulator, historical examples and third-party components retain their original licenses.
+**Main edition** — New first-party code is licensed under MPL-2.0. Historical examples and third-party components retain their original licenses.
 
 ### Legado de 2017 · 2017 legacy edition
 
