@@ -1,1 +1,1 @@
-FT-005 · [Principal publicada](https://ndfasimulator.jcem.pro/). [Plano e evidências](.ia.rules/state/contexts/FT-001/master.md). Homologação de acessibilidade e dispositivos em aberto no item P9.
+FT-017 · [Apresentação e demo publicadas](https://ndfasimulator.jcem.pro/). [Evidências e escopo](.ia.rules/state/contexts/FT-001/master.md). FT-005 mantém as ressalvas de homologação de P9.

@@ -44,3 +44,11 @@ A marca v1 e a interface v2 foram aprovadas nos adendos 09 a 11. O plano anterio
 ## FT-017 · Apresentação pública
 
 O adendo 12 amplia P7 e P12. Apresentar propósito e autoria antes da demonstração, manter acesso imediato ao laboratório e incluir navegação de projeto e licença. Conferir avisos com o grafo do pacote entregue e gerar texto local completo. Validar links, temas, larguras, teclado e execução antes e depois da publicação. Preservar núcleo, marca e legado.
+
+P28 em f20d62b, fontes em 6e5ed72 e distribuição em 45aea22 com 35 vínculos materiais conferidos. Ícone do GitHub via Font Awesome Free. Os termos da Mozilla e da Font Awesome estão ligados na página. O empacotador examina os módulos efetivamente entregues e reúne os avisos de oito pacotes e da fonte Manrope. O JS cresceu de 650.845 para 651.784 bytes. Os avisos são consultados sob demanda. Os espaços finais herdados em uma linha do aviso de fonte e em um trecho de shader do Cytoscape foram preservados.
+
+O LocalWorker 0674a83a-35b4-4b88-84f3-6e45eb7cc3c5 leu o HTML e falhou no contrato de resposta. Revisão direta do supervisor com capturas em 320, 390 e 1240 px. Incorporados atalho de teste em telas estreitas, títulos de diálogos, retorno ao foco e guia com exercício. TypeScript e seis testes passaram. Chrome cobriu os créditos, atalho, passo preservado e 80 combinações. O legado e o motor não tiveram alterações.
+
+O primeiro teste no domínio detectou o HTML atualizado com o JavaScript de 650.845 bytes ainda em cache. Em 978186d o build passou a incluir a impressão digital do conteúdo nas URLs de JS, CSS e avisos. Os testes de integração verificam a presença dessas versões. Os testes de tela emulada não abrangem Android físico ou leitores de tela.
+
+O Pages concluiu a publicação de 978186d. A suíte tests/live.mjs passou no domínio público, incluindo avisos, créditos, nome do autor, GitHub, licença, simulação, doze imagens e acesso ao legado. A URL canônica aberta em Chrome sem parâmetro de teste carregou lab.js?v=773da2f6cad5b5a3 no passo 2 de 4.
