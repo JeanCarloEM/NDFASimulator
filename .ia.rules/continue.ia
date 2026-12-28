@@ -1,1 +1,6 @@
-FT-001 → FT-005 · state/contexts/FT-001/master.md · iniciar contrato histórico.
+FT-002|status=aguarda-aprovacao|origem=FT-001
+Marca v1 em design/principal/v1/marca.html. Confirmar proposta, formatos e aplicação P10.
+FT-004|status=aguarda-aprovacao|origem=FT-001
+Laboratório v1 em design/principal/v1/index.html e README.md. Revisão LocalWorker 779455b4-40bd-4a59-a1a9-5379203fdbfe pendente. Ver state/contexts/FT-001/master.md.
+FT-005|status=planejada|origem=FT-001
+Somente após aceite da respectiva proposta, executar P10 ou P1–P9 e P11 em _RCF/principal/RCF.md. Homologar em dispositivos e teclado, validar desempenho e fronteira manual, conferir legado e publicação.

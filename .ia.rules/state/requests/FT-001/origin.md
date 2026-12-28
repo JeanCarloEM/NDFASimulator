@@ -1,1 +1,4 @@
 Chat do solicitante de 28/12/2026 · FT-001 a FT-005 · SHA-256 UTF-8 LF do original 016f8ba9c8500917319f06a21d381632671d7071f468c834ee2acc17a43ce010. Destino em RCF.md e _RCF/{legado,principal}/RCF.md. Sem recusa anterior.
+
+Adendo 01 · 28/12/2026 · FT-004 P11 · SHA-256 c2d4e144a67640da0cbe2ab10af3ce6572660394b846068b8e4d1e50beb139ab.
+Adendo 02 · 28/12/2026 · revisão LocalWorker · SHA-256 e1e7715e1b04b51a691572cb0de697aeae30c28c75773cc0370a231dfe38bdc7.

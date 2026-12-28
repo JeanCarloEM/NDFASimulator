@@ -1,0 +1,1 @@
+Utilize a integração localworker
