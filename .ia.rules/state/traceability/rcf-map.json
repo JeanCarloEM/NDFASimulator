@@ -453,13 +453,13 @@
         "docs/index.html",
         "docs/principal/avisos.txt"
       ],
-      "commit": "",
+      "commit": "45aea22e62cb51b86a320f5d26fde701f1b7d5af",
       "ft": "FT-017",
       "id": "8e6b8abc0d25c175d0ed0a2e",
       "line": 110,
       "rcf": "_RCF/principal/RCF.md",
       "sentenceSha256": "8f63ada4de78a4dc93426b047fdc38ada7d3cde317a097fad39d9a593c6ff954",
-      "state": "pending",
+      "state": "synchronized",
       "syncCommit": ""
     }
   ]
