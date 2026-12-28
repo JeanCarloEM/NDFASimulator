@@ -100,3 +100,7 @@ P25. O aceite DEVE confrontar as transições da definição com as representada
 ## Alternância de tema · adendo 08
 
 P26. O cabeçalho DEVE alternar claro e escuro em uma única ação por toque, clique, Enter ou espaço. O botão exibe a lua para ativar o tema escuro e o sol para ativar o claro. Manter nome acessível que indique a ação, foco visível, alvo mínimo de 44 × 44 px e contraste nos dois temas. Oferecer controle separado para voltar a seguir o sistema. A alternância preserva o passo, a edição e a vista atual conforme P15. [PENDENTE-CODIGO]
+
+## Núcleo como material de estudo
+
+P27. O núcleo DEVE servir como implementação didática legível em português. Cada declaração e cada etapa não trivial explicam o que fazem, por que o algoritmo foi escolhido e como contribui para a decisão. Documentar entradas, saídas, invariantes, limites, custos, alternativas evitadas, erros e exemplos concretos junto ao código. Explicar especialmente leitura Unicode, precedência de classes, índices decimais, conjuntos, fila e término do fecho ε, consumo, registro de passos e aceitação. Revisar os comentários com os testes em toda mudança. A densidade pedagógica é específica do núcleo. Nas demais camadas, documentar contratos e decisões sem repetir a sintaxe. [PENDENTE-CODIGO]
