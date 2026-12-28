@@ -79,6 +79,19 @@
       "sentenceSha256": "d5339a2c31913069d5ff74acb5cf8e5032ff8f18de186c28749e12455b81c7e8",
       "state": "synchronized",
       "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "docs/index.html"
+      ],
+      "commit": "",
+      "ft": "FT-003",
+      "id": "d6a0b05cd31a44093ec31309",
+      "line": 5,
+      "rcf": "_RCF/principal/RCF.md",
+      "sentenceSha256": "b86819c97ba13a34bf4e372e3e0d776dab9d2f3e34d4d5ebd719ea03a05c29f9",
+      "state": "pending",
+      "syncCommit": ""
     }
   ]
 }

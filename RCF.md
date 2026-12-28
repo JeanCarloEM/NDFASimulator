@@ -1,3 +1,7 @@
 # NDFASimulator · Reference Compliance Framework
 
-[Contrato do simulador de 2017](_RCF/legado/RCF.md) — comportamento, dependências e limites da versão 0.221. Origem na FT-001.
+“Produto” e “RCF” sem qualificador identificam exclusivamente a [edição principal](_RCF/principal/RCF.md), mantida e evoluída com IA. Este índice direciona a leitura.
+
+O [RCF legado](_RCF/legado/RCF.md) rege exclusivamente docs/legado, cópia imutável da implementação 0.221 de 2017. Seus limites não vinculam a evolução da principal. Os caminhos históricos docs/* na rastreabilidade referem-se à árvore anterior à separação, hoje sob docs/legado/*, exceto CNAME.
+
+FT-001 a FT-005 · [origem](.ia.rules/state/requests/FT-001/request.md).
