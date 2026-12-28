@@ -1,14 +1,28 @@
 <!doctype html>
-<!-- NDFASimulator · JeanCarloEM.com · SPDX-License-Identifier: MPL-2.0 · https://www.mozilla.org/MPL/2.0/ · https://github.com/JeanCarloEM/NDFASimulator · P1–P27 · FT-005 -->
+<!-- NDFASimulator · JeanCarloEM.com · SPDX-License-Identifier: MPL-2.0 · https://www.mozilla.org/MPL/2.0/ · https://github.com/JeanCarloEM/NDFASimulator · P28 · FT-017 -->
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Laboratório de autômatos · NDFASimulator</title>
 <link rel="stylesheet" href="principal/lab.css"><!-- metadata --></head>
-<body><header><nav><b class="brand"><svg viewBox="0 0 100 100" aria-hidden="true" class="symbol"><path fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" d="M12 50H28C49 50 41 21 58 21M28 50C49 50 41 79 64 79"/><circle fill="currentColor" cx="12" cy="50" r="12"/><circle fill="currentColor" cx="75" cy="79" r="14"/><circle fill="none" stroke="var(--accent,currentColor)" stroke-width="10" cx="77" cy="21" r="16"/><circle cx="77" cy="21" r="5" fill="var(--accent,currentColor)"/></svg><span>NDFA<span>Simulator</span></span></b><div class="row">
-<button id="help" data-icon="book">Guia</button>
-<button id="theme" aria-label="Ativar tema escuro" type="button"></button></div></nav></header>
-<main>
-<div class="row intro"><div><small>Laboratório de autômatos</small>
-<h1 id="title"></h1><p id="goal"></p></div>
+<body><a class="skip" href="#laboratorio">Ir ao simulador</a><header class="mast"><nav aria-label="Navegação principal"><b class="brand"><svg viewBox="0 0 100 100" aria-hidden="true" class="symbol"><path fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" d="M12 50H28C49 50 41 21 58 21M28 50C49 50 41 79 64 79"/><circle fill="currentColor" cx="12" cy="50" r="12"/><circle fill="currentColor" cx="75" cy="79" r="14"/><circle fill="none" stroke="var(--accent,currentColor)" stroke-width="10" cx="77" cy="21" r="16"/><circle cx="77" cy="21" r="5" fill="var(--accent,currentColor)"/></svg><span>NDFA<span>Simulator</span></span></b><div class="row">
+<button id="help" aria-label="Guia de uso" aria-haspopup="dialog" data-icon="book"><span>Guia</span></button>
+<a class="github" href="https://github.com/JeanCarloEM/NDFASimulator" aria-label="Repositório no GitHub" title="Repositório no GitHub" data-icon="github"><span>GitHub</span></a>
+<button id="theme" aria-label="Ativar tema escuro" type="button"></button></div></nav>
+<div class="product">
+<div class="pitch">
+<h1>Simulador de autômatos finitos</h1>
+<p>Monte um AFD ou AFND, teste palavras e acompanhe no grafo por que a máquina as aceita ou rejeita.</p>
+<div class="byline"><span>Por <a href="https://github.com/JeanCarloEM">Jean Carlo EM</a></span><a href="https://www.mozilla.org/MPL/2.0/" rel="license">MPL-2.0</a><button type="button" id="credits" aria-haspopup="dialog" aria-controls="licenses">Créditos e licenças</button></div>
+</div>
+<svg class="branches" viewBox="0 0 390 152" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5">
+<g stroke="var(--dot)" stroke-dasharray="4 5"><path d="M0 27H54Q95 27 138 76T219 125H390M0 125H54Q95 125 138 76T219 27H390M0 76H390"/></g>
+<path d="M39 76H130C202 76 180 27 253 27H316"/><path stroke="var(--link)" d="M130 76C202 76 180 125 253 125H286"/>
+<g fill="var(--paper)"><circle cx="39" cy="76" r="8"/><circle cx="130" cy="76" r="17"/><circle cx="316" cy="27" r="22"/><circle cx="286" cy="125" r="15" stroke="var(--link)"/></g>
+<g stroke="none" fill="currentColor"><circle cx="316" cy="27" r="14"/><circle cx="130" cy="76" r="6"/><path d="M106 76l-10 -6v12zM284 27l-10 -6v12z"/><path fill="var(--link)" d="M261 125l-10 -6v12z"/></g></svg>
+</div></header>
+<main id="laboratorio" tabindex="-1" aria-labelledby="title">
+<noscript>Ative o JavaScript para editar a máquina e executar a simulação.</noscript>
+<div class="row intro"><div>
+<h2 id="title">Laboratório interativo</h2><p id="goal"></p></div>
 <div class="row"><button id="edit" data-icon="table">Editar tabela</button><button class="primary" id="browse" data-icon="grid">Exemplos</button></div></div>
 <div class="layout">
 <section id="panel">
@@ -34,22 +48,57 @@
 <div id="events"></div><button id="history" data-icon="history">Ver histórico</button></section>
 </aside>
 </div>
-<footer><label class="follow"><input type="checkbox" id="autoTheme" checked> Seguir tema do sistema</label><span>Edição principal · mantida, implementada e evoluída com IA</span>
-<a href="legado.html">Legado de 2017 · criado sem auxílio ou intervenção de IA ou agentes ↗</a><a href="principal/marca/manual.html">Identidade</a></footer>
 </main>
-<dialog id="catalog"><form method="dialog"><button>Fechar</button></form><h2>Escolha um exemplo</h2><div id="options"></div></dialog>
-<dialog id="editor"><form method="dialog"><button>Voltar</button></form><h2>Definir a máquina</h2>
+<footer class="site-footer">
+<div class="footer-body">
+<div class="project">
+<strong>NDFASimulator</strong>
+<p>Projeto educacional de <a href="https://github.com/JeanCarloEM">Jean Carlo EM</a>. A edição principal é implementada, mantida e evoluída com IA.</p>
+<label class="follow"><input type="checkbox" id="autoTheme" checked> Seguir tema do sistema</label>
+</div>
+<div><h2>Projeto</h2>
+<a href="https://github.com/JeanCarloEM/NDFASimulator/blob/master/src/principal/core/index.ts">Ler o núcleo comentado</a>
+<a href="https://github.com/JeanCarloEM/NDFASimulator/issues">Relatar um problema</a>
+<a href="principal/marca/manual.html">Manual da marca</a></div>
+<div><h2>Licenciamento</h2>
+<p>Código próprio da edição principal sob <a href="https://www.mozilla.org/MPL/2.0/" rel="license">MPL-2.0</a>.</p>
+<a href="principal/avisos.txt">Avisos de terceiros</a></div>
+<div><h2>Versão de 2017</h2>
+<p>O original foi criado sem auxílio ou intervenção de IA ou agentes.</p>
+<a href="legado.html">Abrir simulador legado ↗</a></div>
+</div></footer>
+<dialog id="licenses" aria-labelledby="licenseTitle">
+<form method="dialog"><button>Fechar</button></form>
+<h2 id="licenseTitle">Créditos e licenças</h2>
+<p>NDFASimulator é um projeto de <a href="https://github.com/JeanCarloEM">Jean Carlo EM</a>. O <a href="https://github.com/JeanCarloEM/NDFASimulator/tree/master/src/principal">código próprio da edição principal</a> usa a <a href="https://www.mozilla.org/MPL/2.0/">Mozilla Public License 2.0 (MPL-2.0)</a>.</p>
+<h3>Interface e visualização</h3>
+<ul class="credits">
+<li><a href="https://js.cytoscape.org/">Cytoscape.js</a> · The Cytoscape Consortium · MIT</li>
+<li><a href="https://webawesome.com/">Web Awesome</a> · Fonticons, Inc. · MIT</li>
+<li><a href="https://fontawesome.com/license/free">Font Awesome Free</a> · Fonticons, Inc. · Ícones sob <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> e código sob MIT. A marca GitHub pertence ao seu titular.</li>
+<li><a href="https://github.com/googlefonts/manrope">Manrope</a> · The Manrope Project Authors · SIL OFL 1.1</li>
+<li><a href="https://lit.dev/">Lit</a> e componentes · Google LLC · BSD de 3 cláusulas</li>
+<li><a href="https://github.com/shoelace-style/localize">Localize</a> · A Beautiful Site, LLC · MIT</li>
+</ul>
+<a href="principal/avisos.txt">Ler todos os avisos e textos distribuídos</a>
+<h3>Acervo de 2017</h3>
+<p>© 2017 Jean Carlo EM. Os arquivos lfa.js e lfa.min.js usam a licença MIT. Os exemplos históricos e demais conteúdos originais mantêm CC BY-SA 4.0+ e LGPL 3.0+, salvo exceções e materiais de terceiros. <a href="https://github.com/JeanCarloEM/NDFASimulator#licenciamento--licensing">Consultar os termos originais</a>.</p>
+</dialog>
+<dialog id="catalog" aria-labelledby="catalogTitle"><form method="dialog"><button>Fechar</button></form><h2 id="catalogTitle">Escolha um exemplo</h2><div id="options"></div></dialog>
+<dialog id="editor" aria-labelledby="editorTitle"><form method="dialog"><button>Voltar</button></form><h2 id="editorTitle">Definir a máquina</h2>
 <label for="sigma">Alfabeto e transições ε</label><input id="sigma" autocomplete="off"><div class="row chips"><button>ε</button><button>Δ</button><button>α</button><button>ω</button><button id="apply">Aplicar</button></div>
 <p>Escolha um início e marque os finais. Separe destinos por vírgula. Deixe em branco se não houver transição.</p>
 <div class="scroll" id="matrix"></div><div class="row"><button id="backrows">Anteriores</button><span id="page"></span><button id="morerows">Seguintes</button></div>
 <p id="hint" role="status"></p><div class="row"><button id="add">+ Estado</button><button id="restore">Restaurar exemplo</button><button class="primary" id="check">Aplicar tabela</button></div></dialog>
-<dialog id="log"><form method="dialog"><button>Fechar</button></form><h2>Histórico</h2><p>Cada linha mostra o símbolo lido e os estados alcançados. Selecione uma linha para rever o passo.</p><div id="records"></div><div class="row"><button id="earlier">Anteriores</button><button id="later">Seguintes</button></div></dialog>
-<dialog id="guide"><form method="dialog"><button>Fechar</button></form><h2>Como ler o grafo</h2>
+<dialog id="log" aria-labelledby="logTitle"><form method="dialog"><button>Fechar</button></form><h2 id="logTitle">Histórico</h2><p>Cada linha mostra o símbolo lido e os estados alcançados. Selecione uma linha para rever o passo.</p><div id="records"></div><div class="row"><button id="earlier">Anteriores</button><button id="later">Seguintes</button></div></dialog>
+<dialog id="guide" aria-labelledby="guideTitle"><form method="dialog"><button>Fechar</button></form><h2 id="guideTitle">Como usar o simulador</h2>
+<p>Em <strong>Exemplos</strong>, escolha “Começa em 1 e termina em 0”. Teste <strong>10</strong> e depois <strong>11</strong>. Volte ao início e avance um símbolo por vez. Que destino deixa de ser alcançado quando você troca o último símbolo?</p>
+<p>Para criar uma máquina, escolha <strong>Criar do zero</strong>. Em <strong>Editar tabela</strong>, defina o alfabeto, o estado inicial, os finais e os destinos. Deixe a palavra em branco para testar ε.</p>
 <h3>1 · Comece na seta</h3><p>Um estado guarda o que a máquina sabe até aqui. Um estado ativo indica onde ela pode estar após a leitura até este ponto. A seta de entrada marca o início. O círculo duplo marca um estado final. Chegar a ele antes de ler tudo ainda não garante a aceitação.</p>
 <h3>2 · Siga os símbolos</h3><p>Leia a palavra da esquerda para a direita. O rótulo da seta indica o que ler. Um laço volta ao mesmo estado. Cada seta representa uma transição. Para reduzir a quantidade de setas entre os mesmos estados, escolha <b>Agrupar setas</b>. “0 ou 1” indica duas alternativas, das quais se lê apenas uma por passo. Use <b>Separar setas</b> para ver cada uma novamente. A seta tracejada ε não consome símbolo. Selecione uma seta para ver a condição ou procure o número do estado e use Tab e Enter para escolher a ligação.</p>
 <h3>3 · Compare os caminhos</h3><p>Em um autômato finito determinístico (AFD), cada estado tem no máximo um destino por símbolo. Em um autômato finito não determinístico (AFND), o mesmo símbolo pode levar a vários destinos. Acompanhe todos os caminhos possíveis ao mesmo tempo. Um caminho sem saída termina, mas os outros continuam.</p>
 <h3>4 · Confira o último passo</h3><p>A palavra é aceita se, depois da leitura completa, ao menos um estado ativo for final. A palavra vazia (ε) não contém símbolos. Verifique os estados alcançáveis sem ler nada. ∅ indica que nenhum estado continua ativo.</p>
 <h3>Atalhos e símbolos</h3><p>Δ indica dígitos de 0 a 9. α indica letras de A a Z, maiúsculas ou minúsculas. ω inclui ambos. O símbolo literal tem prioridade, seguido da classe específica e de ω.</p>
 <p>Selecione um estado ou procure seu número. Vizinhança mostra as ligações diretas. Ativos retorna à leitura. No grafo, use as setas para mover e + ou − para o zoom. Escape fecha a vista ampliada.</p>
-<a href="https://github.com/JeanCarloEM/NDFASimulator#licenciamento--licensing">Jean Carlo EM · Projeto e licenças</a></dialog>
+</dialog>
 <script src="principal/lab.js"></script></body></html>

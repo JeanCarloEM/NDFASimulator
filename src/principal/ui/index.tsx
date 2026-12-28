@@ -1,4 +1,5 @@
 /*! NDFASimulator · JeanCarloEM.com · SPDX-License-Identifier: MPL-2.0 · https://www.mozilla.org/MPL/2.0/ · https://github.com/JeanCarloEM/NDFASimulator · RCF principal P1–P27 */
+import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import cytoscape from "cytoscape";
 import "@awesome.me/webawesome/dist/components/button/button.js";
 import {
@@ -39,6 +40,7 @@ export function mount(provider?: Provider) {
   /** Seleciona controles do documento local. */
   const el = (id: string): any => document.getElementById(id);
   const icons: Record<string, typeof faSun> = {
+    github: faGithub,
     moon: faMoon,
     sun: faSun,
     book: faBookOpen,
@@ -1048,6 +1050,10 @@ export function mount(provider?: Provider) {
     pause();
     el("catalog").showModal();
   };
+  el("credits").onclick = () => {
+    pause();
+    el("licenses").showModal();
+  };
   el("help").onclick = () => {
     pause();
     el("guide").showModal();
@@ -1190,5 +1196,3 @@ export function mount(provider?: Provider) {
     if (trace.length && !cy.$(".picked").length) show(pos);
   }).observe(canvas);
 }
-
-

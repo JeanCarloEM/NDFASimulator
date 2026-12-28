@@ -81,6 +81,38 @@ async function verify() {
     }
     await page.waitForTimeout(250);
     await preview("laboratorio");
+    const repo=page.getByRole("link",{name:"Repositório no GitHub"})
+    assert.equal(await repo.getAttribute("href"),"https://github.com/JeanCarloEM/NDFASimulator")
+    assert.ok(await repo.locator("svg").isVisible())
+    assert.equal(await page.locator("h1").innerText(),"Simulador de autômatos finitos")
+    assert.match(await page.locator(".byline").innerText(),/Jean Carlo EM/)
+    assert.equal(await page.locator(".byline [rel=license]").getAttribute("href"),"https://www.mozilla.org/MPL/2.0/")
+    const before=await field("count").innerText()
+    const notices=fs.readFileSync("preview/principal/avisos.txt","utf8")
+    for(const name of ["The Cytoscape Consortium","Fonticons, Inc.","Google LLC","A Beautiful Site","The Manrope Project Authors","free-brands-svg-icons","reactive-element","lit-html","lit-element"])assert.ok(notices.includes(name),name)
+    for(const width of [320,390,1240]){
+      await page.setViewportSize({width,height:900})
+      const colorScheme=width===390?"dark":"light"
+      await page.emulateMedia({colorScheme})
+      await page.waitForTimeout(350)
+      await preview("produto-"+width)
+      await field("credits").press("Enter")
+      const dialog=page.getByRole("dialog",{name:"Créditos e licenças"})
+      await dialog.waitFor()
+      assert.ok(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth))
+      for(const label of ["Cytoscape.js","Web Awesome","Font Awesome Free","Manrope","Localize","Lit"])assert.ok((await dialog.innerText()).includes(label))
+      await preview("creditos-"+width)
+      await page.keyboard.press("Escape")
+      assert.ok(await field("credits").evaluate(b=>document.activeElement===b))
+      assert.equal(await field("count").innerText(),before)
+    }
+    await click("help")
+    await page.getByRole("dialog",{name:"Como usar o simulador"}).waitFor()
+    await page.keyboard.press("Escape")
+    await page.locator(".skip").press("Enter")
+    assert.ok(await field("laboratorio").evaluate(d=>document.activeElement===d))
+    await page.evaluate(()=>window.scrollTo(0,0))
+
     const night = () =>
       page.evaluate(() => document.body.classList.contains("night"));
     const originalStep = await field("count").innerText();

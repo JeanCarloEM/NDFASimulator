@@ -791,3 +791,259 @@ th {
   outline: 2px solid var(--ink);
   outline-offset: 1px;
 }
+
+/* A apresentação divide o cabeçalho com a navegação e mantém a demo à vista. */
+.skip {
+  position: absolute;
+  z-index: 20;
+  top: 8px;
+  left: 4%;
+  background: var(--paper);
+  padding: 10px 16px;
+  transform: translateY(-150%);
+  &:focus {
+    transform: none;
+  }
+}
+.mast nav {
+  min-height: 66px;
+  border-bottom: 1px solid var(--line);
+}
+.github {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--ink);
+  padding: 8px 14px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  &:hover {
+    border-color: var(--accent);
+  }
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+}
+.mast #help {
+  min-height: 44px;
+  border-color: transparent;
+}
+.mast #help:hover {
+  background: var(--soft);
+}
+.product,
+.footer-body {
+  width: min(1380px, 94%);
+  margin: auto;
+}
+.product {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 0 16px;
+}
+.pitch {
+  h1 {
+    font-size: clamp(26px, 3vw, 42px);
+    margin: 0 0 6px;
+  }
+  p {
+    font-size: clamp(15px, 1.22vw, 18px);
+    text-wrap: balance;
+  }
+}
+.branches {
+  flex: none;
+  width: clamp(220px, 28vw, 370px);
+  color: var(--accent);
+  background: radial-gradient(var(--dot) 1px, transparent 1px) center/17px 17px;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 9%,
+    #000 88%,
+    transparent
+  );
+}
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 16px;
+  font-size: 14px;
+  margin-top: 9px;
+  color: var(--muted);
+  a,
+  button {
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--accent);
+  }
+  a:hover,
+  button:hover {
+    text-decoration: underline;
+  }
+  [rel="license"] {
+    background: var(--soft);
+    padding: 4px 10px;
+    border-radius: 7px;
+    font-size: 13px;
+  }
+  button {
+    border: 0;
+    padding: 0;
+    min-height: 34px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+main:focus {
+  outline: none;
+}
+.intro {
+  margin: 20px 0 16px;
+}
+#title {
+  font-size: clamp(20px, 2vw, 27px);
+  line-height: 1.32;
+  letter-spacing: -0.035em;
+  margin-bottom: 3px;
+}
+footer.site-footer {
+  display: block;
+  background: var(--paper);
+  padding: 28px 0;
+  margin: 32px 0 0;
+  border-top: 1px solid var(--line);
+}
+.footer-body {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr 1fr;
+  gap: 4%;
+  font-size: 14px;
+  h2,
+  strong {
+    font-size: 15px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 8px;
+  }
+  p {
+    line-height: 1.65;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  div > a {
+    display: block;
+    padding: 4px 0;
+    width: fit-content;
+  }
+  div > a:hover {
+    color: var(--ink);
+  }
+  .follow {
+    margin-top: 4px;
+  }
+}
+.credits {
+  padding-left: 18px;
+  color: var(--muted);
+  li {
+    margin: 8px 0;
+  }
+}
+#licenses a {
+  text-underline-offset: 3px;
+}
+@media (max-width: 960px) {
+  .branches {
+    display: none;
+  }
+  .footer-body {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 5%;
+  }
+}
+@media (max-width: 700px) {
+  .mast nav {
+    min-height: 58px;
+    padding: 7px 0;
+  }
+  .mast #help svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+  .mast #help {
+    min-width: 44px;
+  }
+  .product {
+    padding: 14px 0 10px;
+  }
+  .pitch p {
+    font-size: 14px;
+    text-wrap: pretty;
+  }
+  .intro {
+    margin: 14px 0;
+    gap: 10px;
+  }
+  .byline {
+    font-size: 13px;
+    gap: 4px 12px;
+    margin-top: 5px;
+  }
+  .byline button {
+    font-size: 13px;
+  }
+  .github {
+    padding: 7px;
+  }
+}
+@media (max-width: 530px) {
+  .mast nav .row {
+    gap: 2px;
+  }
+  .mast nav .row span {
+    display: none;
+  }
+  .mast .brand {
+    font-size: clamp(16px, 4.9vw, 20px);
+  }
+  .footer-body {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .footer-body > div + div {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .byline {
+    gap: 2px 9px;
+  }
+  .byline [rel="license"] {
+    padding: 4px 6px;
+  }
+}
+@media (max-width: 365px) {
+  .byline,
+  .byline button,
+  .byline [rel="license"] {
+    font-size: 12px;
+  }
+  .byline {
+    column-gap: 7px;
+  }
+}

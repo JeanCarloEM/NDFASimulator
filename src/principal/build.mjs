@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 process.chdir(fileURLToPath(new URL(".", import.meta.url)));
 const dir = "preview/principal";
 fs.mkdirSync(dir, { recursive: true });
+const packages = new Set();
 const common = {
   bundle: true,
   minify: true,
@@ -25,6 +26,19 @@ for (const [file, entry] of [
     outfile: dir + "/" + file + ".js",
     format: file === "core" ? "esm" : "iife",
   });
+  // Restringir os avisos aos módulos presentes nos arquivos entregues.
+  for (const output of Object.values(metafile.outputs)) {
+    for (const [input, record] of Object.entries(output.inputs)) {
+      if (!input.includes("node_modules/") || !record.bytesInOutput) continue;
+      const at = input.lastIndexOf("node_modules/") + "node_modules/".length;
+      const name = input
+        .slice(at)
+        .split("/")
+        .slice(0, input[at] === "@" ? 2 : 1)
+        .join("/");
+      packages.add(input.slice(0, at) + name);
+    }
+  }
   for (const [name, data] of Object.entries(metafile.inputs)) {
     if (name.startsWith("core/") && data.imports.length)
       throw Error("Import externo no núcleo: " + name);
@@ -38,6 +52,46 @@ for (const [file, entry] of [
 fs.writeFileSync(
   dir + "/lab.css",
   compile("ui/lab.scss", { style: "compressed" }).css,
+);
+// Esta lista também exige que os créditos visíveis sejam revisados quando o pacote mudar.
+const licenses = new Map([
+  ["cytoscape", "LICENSE"],
+  ["@awesome.me/webawesome", "LICENSE.md"],
+  ["@fortawesome/free-solid-svg-icons", "LICENSE.txt"],
+  ["@fortawesome/free-brands-svg-icons", "LICENSE.txt"],
+  ["@shoelace-style/localize", "LICENSE.md"],
+  ...["lit", "lit-html", "lit-element", "@lit/reactive-element"].map((name) => [
+    name,
+    "LICENSE",
+  ]),
+]);
+const notices = new Map();
+for (const folder of [...packages].sort()) {
+  const pkg = JSON.parse(fs.readFileSync(folder + "/package.json", "utf8"));
+  const file = licenses.get(pkg.name);
+  if (!file) throw Error("Revisar créditos e licença de " + pkg.name);
+  const notice = fs
+    .readFileSync(folder + "/" + file, "utf8")
+    .replaceAll("\r\n", "\n")
+    .trim();
+  if (!notice) throw Error("Aviso vazio em " + folder);
+  if (!notices.has(notice)) notices.set(notice, []);
+  notices.get(notice).push(pkg.name + " " + pkg.version + " · " + pkg.license);
+}
+notices.set(fs.readFileSync("ui/font/LICENSE", "utf8").trim(), [
+  "Manrope · OFL-1.1",
+]);
+fs.writeFileSync(
+  dir + "/avisos.txt",
+  [
+    "NDFASimulator · Jean Carlo EM · Código próprio novo sob MPL-2.0",
+    "https://www.mozilla.org/MPL/2.0/",
+    "https://github.com/JeanCarloEM/NDFASimulator/tree/master/src/principal",
+    "Acervo histórico e exceções em https://github.com/JeanCarloEM/NDFASimulator#licenciamento--licensing",
+    ...[...notices].map(
+      ([text, names]) => "\n" + names.join("\n") + "\n\n" + text + "\n",
+    ),
+  ].join("\n"),
 );
 fs.cpSync("ui/font", dir + "/font", { recursive: true });
 for (const file of fs.readdirSync("ui"))
