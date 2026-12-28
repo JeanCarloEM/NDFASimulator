@@ -49,3 +49,7 @@ P10. Após aprovação da identidade, a principal DEVE usar símbolo quadrado e 
 | E-mail a1@b2.co e a1@ | aceita e rejeita, sem prometer validação de endereços reais |
 
 Medir simulação de cadeia ε cíclica com 10 mil estados e modelo binário com 10 mil símbolos. Registrar tempo, memória e dispositivo. O custo por fecho é limitado pelos estados e arcos visitados, sem duplicação por ramo. Separar custo do histórico e desenho. Comparar quatro modelos com a base de transição e justificar divergências pelos itens P4–P6.
+
+## Limite da automação textual · adendo 01
+
+P11. Regex PODE identificar texto de forma pontual e comprovadamente alheia à máquina, como localizar títulos no catálogo. A restrição P2 abrange qualquer parte do autômato, inclusive quando deslocada para a UI. Nenhuma expressão ou ferramenta equivalente decide classes de transição, interpreta destinos, prepara a palavra para consumo, calcula alcançabilidade ou participa de qualquer etapa da simulação. Cada uso textual requer teste demonstrando que sua remoção mantém definição, diagnóstico de domínio, passos e resultado idênticos. Em dúvida, aplicar o procedimento manual. [PENDENTE-CODIGO]
