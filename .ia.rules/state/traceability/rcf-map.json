@@ -84,13 +84,13 @@
       "artifacts": [
         "docs/index.html"
       ],
-      "commit": "",
+      "commit": "1d95ff40194829ce2380e3ebb1c5985ed6e006e5",
       "ft": "FT-003",
       "id": "d6a0b05cd31a44093ec31309",
       "line": 5,
       "rcf": "_RCF/principal/RCF.md",
       "sentenceSha256": "b86819c97ba13a34bf4e372e3e0d776dab9d2f3e34d4d5ebd719ea03a05c29f9",
-      "state": "pending",
+      "state": "synchronized",
       "syncCommit": ""
     }
   ]
