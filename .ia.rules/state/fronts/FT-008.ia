@@ -1,2 +1,2 @@
-FT-008|origem=FT-001/adendo-04.md|destino=design/principal/v2
-Após FT-007, prototipar, testar janelas de 320 px até desktop, temas, 1000 estados e revisão pedagógica. Não publicar ou ativar o motor antes do aceite.
+FT-008|status=aguarda-aprovacao|origem=FT-001/adendo-04.md
+Após FT-007, avaliar laboratório v2 em design/principal/v2/index.html e README.md. Apenas protótipo. Ver contextos de teste em .ia.rules/state/contexts/FT-001/master.md.

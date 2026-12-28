@@ -1,6 +1,6 @@
 # NDFASimulator
 
-[Simulador principal](https://ndfasimulator.jcem.pro/) · [Legado 0.221](https://ndfasimulator.jcem.pro/legado.html) · [Protótipos v1](design/principal/v1/README.md)
+[Simulador principal](https://ndfasimulator.jcem.pro/) · [Legado 0.221](https://ndfasimulator.jcem.pro/legado.html) · [Laboratório v2](design/principal/v2/README.md) · [Marca v1](design/principal/v1/marca.html)
 
 A edição principal é mantida, implementada e evoluída com IA. A publicação inicial usa uma cópia independente da versão de 2017. A nova interface e o núcleo em TypeScript aguardam aprovação. O legado conserva o trabalho original, criado sem qualquer ajuda de IA ou agentes.
 

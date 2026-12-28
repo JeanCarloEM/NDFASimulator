@@ -1,0 +1,17 @@
+{
+  "name": "ndfasimulator-prototipo-v2",
+  "private": true,
+  "license": "MPL-2.0",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node verify.cjs"
+  },
+  "devDependencies": {
+    "@awesome.me/webawesome": "3.16.0",
+    "@fortawesome/free-solid-svg-icons": "7.3.1",
+    "cytoscape": "3.35.1",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "sass": "2.3.0"
+  }
+}

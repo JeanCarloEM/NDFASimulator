@@ -1,0 +1,75 @@
+/*! NDFASimulator · JeanCarloEM.com · SPDX-License-Identifier: MPL-2.0 · https://www.mozilla.org/MPL/2.0/ · https://github.com/JeanCarloEM/NDFASimulator · P7–P15 · FT-008 */
+const {chromium}=require('playwright-core')
+const assert=require('node:assert/strict')
+const {pathToFileURL}=require('node:url')
+const path=require('node:path')
+
+/** Exercita a maquete em Chrome local e falha em erro de página, conteúdo ou refluxo. */
+async function verify(){
+ const browser=await chromium.launch({channel:'chrome'})
+ try{
+  const page=await browser.newPage({viewport:{width:1240,height:900},hasTouch:true})
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  const field=id=>page.locator('#'+id)
+  const click=id=>field(id).click()
+  const select=async n=>{await click('browse');await page.locator('#options button').nth(n).click()}
+  const preview=async file=>{
+   if(process.env.PREVIEW)await page.screenshot({path:path.join(__dirname,file+'.png')})
+  }
+  await page.goto(pathToFileURL(path.join(__dirname,'index.html')).href)
+  await page.evaluate(()=>document.fonts.ready)
+  for(const colorScheme of ['dark','light','dark','light']){
+   await page.emulateMedia({colorScheme})
+   await page.waitForFunction(dark=>document.body.classList.contains('night')===dark,colorScheme==='dark',{timeout:5000})
+  }
+  await preview('laboratorio')
+  await click('last');assert.match(await field('msg').innerText(),/aceita/)
+  await page.locator('#examples button').nth(2).tap()
+  await page.getByText('Palavra rejeitada',{exact:true}).waitFor()
+  await click('run');await click('run');assert.match(await field('msg').innerText(),/Cancelado/)
+  await select(7)
+  await field('query').fill('999');await field('query').press('Enter')
+  assert.match(await field('inspect').innerText(),/q999 · final/)
+  await click('center');await click('fit')
+  await page.waitForTimeout(350)
+  await preview('geral')
+  await click('local');await click('last');await click('prev')
+  await page.setViewportSize({width:390,height:880})
+  await field('theme').selectOption('dark')
+  await page.waitForTimeout(350)
+  await preview('celular')
+  assert.match(await field('scope').innerText(),/997/)
+  await click('history');await click('earlier')
+  assert.equal(await page.locator('#records button').count(),10)
+  await page.keyboard.press('Escape')
+  await click('edit');await click('morerows')
+  assert.equal(await page.locator('#matrix tbody tr').count(),20)
+  await page.keyboard.press('Escape')
+  await click('reset');assert.match(await field('count').innerText(),/Passo 0 /)
+  await click('expand');await page.keyboard.press('Escape')
+  await select(4);assert.match(await field('msg').innerText(),/q1 sem consumir/)
+  await select(3)
+  await field('speed').selectOption('600')
+  await click('animate')
+  await page.waitForFunction(()=>document.querySelector('#count').textContent.startsWith('Passo 3'))
+  await click('animate')
+  assert.equal(await field('animate').getAttribute('aria-label'),'Reproduzir')
+  let count=0
+  for(let i=0;i<9;i++){
+   await select(i)
+   if(i===8)await page.keyboard.press('Escape')
+   for(const width of [320,390,768,1280]){
+    await page.setViewportSize({width,height:850})
+    for(const mode of ['dark','light']){
+     await field('theme').selectOption(mode)
+     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'Refluxo '+[i,width,mode])
+     count++
+    }
+   }
+  }
+  assert.deepEqual(errors,[])
+  console.log(count+' combinações sem transbordamento. Temas, execução e navegação OK.')
+ }finally{await browser.close()}
+}
+verify().catch(e=>{console.error(e);process.exitCode=1})
