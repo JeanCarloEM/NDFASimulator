@@ -54,3 +54,9 @@ Medir simulação de cadeia ε cíclica com 10 mil estados e modelo binário com
 ## Limite da automação textual · adendo 01
 
 P11. Regex PODE identificar texto de forma pontual e comprovadamente alheia à máquina, como localizar títulos no catálogo. A restrição P2 abrange qualquer parte do autômato, inclusive quando deslocada para a UI. Nenhuma expressão ou ferramenta equivalente decide classes de transição, interpreta destinos, prepara a palavra para consumo, calcula alcançabilidade ou participa de qualquer etapa da simulação. Cada uso textual requer teste demonstrando que sua remoção mantém definição, diagnóstico de domínio, passos e resultado idênticos. Em dúvida, aplicar o procedimento manual. [PENDENTE-CODIGO]
+
+## Licenciamento da edição principal
+
+P12. Todo código próprio novo do NDFASimulator, incluindo núcleo, interface, protótipos e respectivas distribuições, DEVE ser licenciado sob a [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/) (SPDX `MPL-2.0`). Cada fonte própria traz o identificador e a referência à licença ou, quando o formato impedir comentários, um aviso no diretório correspondente. A distribuição preserva os avisos, identifica o código coberto e informa onde obter os fontes da versão distribuída. O aceite exige conferir esses avisos e o acesso aos fontes. [PENDENTE-CODIGO]
+
+A regra vigora desde o [adendo 03](../../.ia.rules/state/requests/FT-001/adendo-03.md) e preserva as licenças anteriores do material histórico, mesmo quando copiado para a principal. A implementação de 2017 mantém MIT para lfa.js e lfa.min.js e CC BY-SA 4.0+ e LGPL 3.0+ para os demais conteúdos, ressalvadas indicações específicas e terceiros. A localização do arquivo não altera a licença de origem. Dependências, fontes tipográficas, ícones e outros materiais de terceiros conservam seus próprios termos.

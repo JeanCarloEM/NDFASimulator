@@ -36,7 +36,15 @@ The project was entirely conceived and implemented in 2017, without artificial-i
 
 [View the online demonstration](https://ndfasimulator.jcem.pro/legado.html).
 
-## Sobre · About
+## Licenciamento · Licensing
+
+**Principal** — O código próprio novo segue a [Mozilla Public License 2.0 (MPL-2.0)](https://www.mozilla.org/MPL/2.0/). Consulte [P12 do RCF](_RCF/principal/RCF.md#licenciamento-da-edição-principal) e o [código-fonte](https://github.com/JeanCarloEM/NDFASimulator). A cópia transitória do simulador de 2017, os modelos históricos e os componentes de terceiros mantêm suas licenças de origem.
+
+**Main edition** — New first-party code is licensed under MPL-2.0. The transitional copy of the 2017 simulator, historical examples and third-party components retain their original licenses.
+
+### Legado de 2017 · 2017 legacy edition
+
+O arquivo [LICENSE](LICENSE) contém a licença MIT dos dois arquivos históricos identificados abaixo.
 
 **NDFASimulator** © 2017 [Jean Carlo EM](http://jeancarloem.com/).
 
