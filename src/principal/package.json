@@ -1,0 +1,27 @@
+{
+  "name": "ndfasimulator-principal",
+  "private": true,
+  "type": "module",
+  "license": "MPL-2.0",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "build": "node build.mjs",
+    "verify": "node tests/browser.mjs"
+  },
+  "devDependencies": {
+    "@awesome.me/webawesome": "3.16.0",
+    "@fortawesome/free-solid-svg-icons": "7.3.1",
+    "@types/node": "22.20.8",
+    "cytoscape": "3.35.1",
+    "esbuild": "0.28.2",
+    "fontkit": "3.1.1",
+    "playwright-core": "1.66.1",
+    "polygon-clipping": "0.15.7",
+    "prettier": "3.6.2",
+    "sass": "2.3.0",
+    "sharp": "0.35.6",
+    "three": "0.188.0",
+    "typescript": "5.9.3"
+  }
+}
