@@ -1,0 +1,38 @@
+name: Revisão editorial por diff
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: Revisão base
+        required: true
+      head:
+        description: Revisão final
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: editorial-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: prepare
+        env:
+          BASE: ${{ inputs.base }}
+          HEAD: ${{ inputs.head }}
+        run: |
+          set -euo pipefail
+          result="$(node .ia.rules/core/runtime/scripts/editorial-review.js "$BASE" "$HEAD" .ia.rules/local/editorial-review.json)"
+          printf 'directory=%s\n' "$(jq -er .directory <<< "$result")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: editorial-review
+          path: ${{ steps.prepare.outputs.directory }}
+          retention-days: 7
+          if-no-files-found: error

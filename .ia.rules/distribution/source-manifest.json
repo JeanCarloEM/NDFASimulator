@@ -1,0 +1,3081 @@
+{
+  "schema": "agents-source-distribution/v1",
+  "id": "agents.source-distribution",
+  "version": 1,
+  "generated": false,
+  "authority": "AGENTS.md#0.14",
+  "scope": "src",
+  "profiles": [
+    "consumer-core",
+    "consumer-runtime",
+    "consumer-scenario",
+    "consumer-bootstrap",
+    "generated-release"
+  ],
+  "entries": [
+    {
+      "path": ".ia.rules/core/runtime/scripts/legacy-update-bridge.ts",
+      "profile": "consumer-bootstrap",
+      "destination": "scripts/.agents/autoupdate.ts",
+      "purpose": "bridge transitório para atualizadores anteriores ao handoff",
+      "roles": [
+        "final"
+      ],
+      "condition": "legacy-update-bridge",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build",
+        "legacy-bootstrap-functional"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": "scripts/.agents/autoupdate.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1",
+        "bundle": true
+      }
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/legacy-update-entry.ts",
+      "profile": "consumer-bootstrap",
+      "destination": "scripts/.agents/update-agents.ts",
+      "purpose": "compatibilidade com dispatchers históricos que carregam diretamente update-agents.js",
+      "roles": [
+        "final"
+      ],
+      "condition": "legacy-update-bridge",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build",
+        "legacy-bootstrap-functional"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": "scripts/.agents/update-agents.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1",
+        "bundle": true
+      }
+    },
+    {
+      "path": "legacy-update-bridge/.agents/core/contracts.md",
+      "profile": "consumer-bootstrap",
+      "destination": "scripts/.agents/bootstrap/core/contracts.md",
+      "purpose": "marcador exigido por coletores históricos",
+      "roles": [
+        "final"
+      ],
+      "condition": "legacy-update-bridge",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": "legacy-update-bridge/.agents/core/concepts/microconceitos.md",
+      "profile": "consumer-bootstrap",
+      "destination": "scripts/.agents/bootstrap/core/concepts/microconceitos.md",
+      "purpose": "marcador exigido por coletores históricos",
+      "roles": [
+        "final"
+      ],
+      "condition": "legacy-update-bridge",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": "legacy-update-bridge/.agents/core/update/scenario.md",
+      "profile": "consumer-bootstrap",
+      "destination": "scripts/.agents/bootstrap/core/update/scenario.md",
+      "purpose": "marcador exigido por coletores históricos",
+      "roles": [
+        "final"
+      ],
+      "condition": "legacy-update-bridge",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": "legacy-update-bridge/.agents/scenarios/web/page-like/scenario.md",
+      "profile": "consumer-bootstrap",
+      "destination": "scripts/.agents/bootstrap/scenarios/web/page-like/scenario.md",
+      "purpose": "marcador exigido por coletores históricos",
+      "roles": [
+        "final"
+      ],
+      "condition": "legacy-update-bridge",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": "legacy-update-bridge/scripts/.agents/package.json",
+      "profile": "consumer-bootstrap",
+      "destination": "scripts/.agents/package.json",
+      "purpose": "sentinela para coletores físicos anteriores ao manifesto",
+      "roles": [
+        "final"
+      ],
+      "condition": "legacy-update-bridge",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/package.json",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/package.json",
+      "purpose": "fronteira CommonJS comum a runtimes, migrações e cenários distribuídos",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build",
+        "commonjs-boundary"
+      ]
+    },
+    {
+      "path": ".ia.rules/config/core.json",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/config/core.json",
+      "purpose": "norma, contrato ou manifesto comum",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/config/repository.json",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/config/repository.json",
+      "purpose": "metadados autenticados de repositório, autoria, licença e caminhos",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/config/schema.json",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/config/schema.json",
+      "purpose": "norma, contrato ou manifesto comum",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/core/authority.md",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/core/authority.md",
+      "purpose": "norma, contrato ou manifesto comum",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/core/concepts/microconceitos.md",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/core/concepts/microconceitos.md",
+      "purpose": "norma, contrato ou manifesto comum",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/core/contracts.md",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/core/contracts.md",
+      "purpose": "norma, contrato ou manifesto comum",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/core/formats/normative-index.v1.schema.json",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/core/formats/normative-index.v1.schema.json",
+      "purpose": "norma, contrato ou manifesto comum",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/core/formats/rcf-trace-map.v1.schema.json",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/core/formats/rcf-trace-map.v1.schema.json",
+      "purpose": "schema público do mapa sentença e commit",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/core/formats/skill-descriptor.v1.schema.json",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/core/formats/skill-descriptor.v1.schema.json",
+      "purpose": "schema público do descritor extraído de Skill",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "skill-contract-or-validation",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build",
+        "json-schema-draft-2020-12"
+      ]
+    },
+    {
+      "path": ".ia.rules/core/formats/source-distribution-manifest.v1.schema.json",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/core/formats/source-distribution-manifest.v1.schema.json",
+      "purpose": "norma, contrato ou manifesto comum",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/core/formats/subagent-descriptor.v1.schema.json",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/core/formats/subagent-descriptor.v1.schema.json",
+      "purpose": "schema público do descritor de Subagent",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "subagent-contract-or-validation",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build",
+        "json-schema-draft-2020-12"
+      ]
+    },
+    {
+      "path": ".ia.rules/core/routing.md",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/core/routing.md",
+      "purpose": "norma, contrato ou manifesto comum",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/archive.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/archive.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/archive.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/autoupdate.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/autoupdate.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/autoupdate.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/configuration.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/configuration.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/configuration.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/distribution-map.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/distribution-map.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/distribution-map.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/extension-contract.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/extension-contract.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/extension-contract.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/generate-agents-status.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/generate-agents-status.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/generate-agents-status.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/issue-inbox.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/issue-inbox.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/issue-inbox.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/issue-lifecycle.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/issue-lifecycle.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/issue-lifecycle.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/package.json",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/package.json",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/public-client.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/public-client.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/public-client.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/rcf-trace.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/rcf-trace.ts",
+      "purpose": "rastreabilidade causal RCF e commit material",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "rcf-trace-applicable",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/rcf-trace.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/refused-decisions.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/refused-decisions.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/refused-decisions.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/release-trigger-policy.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/release-trigger-policy.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/release-trigger-policy.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/repository-boundary.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/repository-boundary.ts",
+      "purpose": "contenção física e Git ao repositório associado à solicitação",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build",
+        "repository-boundary"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/repository-boundary.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/context-session-cache.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/context-session-cache.ts",
+      "purpose": "cache contextual intrassessão validado por identidade e hash",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-context-routing",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build",
+        "session-cache-fail-closed"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/context-session-cache.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/repo-tools.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/repo-tools.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/repo-tools.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/request-code-gate.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/request-code-gate.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/request-code-gate.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/shared-lifecycle.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/shared-lifecycle.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/shared-lifecycle.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/template-merge.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/template-merge.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/template-merge.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/to-ia.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/to-ia.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/to-ia.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/todo-intake.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/todo-intake.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/todo-intake.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/update-agents.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/update-agents.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/update-agents.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/upstream-share.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/upstream-share.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/upstream-share.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/workflow-manager.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/workflow-manager.ts",
+      "purpose": "instalador transacional de workflows oficiais",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/workflow-manager.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/update/formats/governance-manifest.v2.json",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/core/update/formats/governance-manifest.v2.json",
+      "purpose": "norma, contrato ou manifesto comum",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/core/update/migrations/v1-to-v2.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/update/migrations/v1-to-v2.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/update/migrations/v1-to-v2.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/core/update/scenario.md",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/core/update/scenario.md",
+      "purpose": "norma, contrato ou manifesto comum",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/core/update/upstream.json",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/core/update/upstream.json",
+      "purpose": "norma, contrato ou manifesto comum",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/distribution/source-manifest.json",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/distribution/source-manifest.json",
+      "purpose": "norma, contrato ou manifesto comum",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/generated/discovery.json",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/generated/discovery.json",
+      "purpose": "metadados do índice canônico para seleção normativa",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build",
+        "derived-current"
+      ]
+    },
+    {
+      "path": ".ia.rules/generated/normative-map.md",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/generated/normative-map.md",
+      "purpose": "mapa visual derivado do grafo normativo",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build",
+        "derived-current"
+      ]
+    },
+    {
+      "path": ".ia.rules/meta/build.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/meta/build.md",
+      "purpose": "papel, recurso ou cenario condicional reutilizavel",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "applicable-role-or-scenario",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/meta/cli.md",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/meta/cli.md",
+      "purpose": "norma, contrato ou manifesto comum",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/meta/ia.md",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/meta/ia.md",
+      "purpose": "norma, contrato ou manifesto comum",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/meta/index.json",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/meta/index.json",
+      "purpose": "norma, contrato ou manifesto comum",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/meta/maintenance.md",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/meta/maintenance.md",
+      "purpose": "norma, contrato ou manifesto comum",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/meta/publish.md",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/meta/publish.md",
+      "purpose": "norma, contrato ou manifesto comum",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/meta/release.md",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/meta/release.md",
+      "purpose": "norma, contrato ou manifesto comum",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/meta/update.md",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/meta/update.md",
+      "purpose": "norma, contrato ou manifesto comum",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/meta/upstream.md",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/meta/upstream.md",
+      "purpose": "norma, contrato ou manifesto comum",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/meta/validation.md",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/meta/validation.md",
+      "purpose": "norma, contrato ou manifesto comum",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/normative-index.json",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/normative-index.json",
+      "purpose": "norma, contrato ou manifesto comum",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/execution-role/shared.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/execution-role/shared.md",
+      "purpose": "contrato comum a execuções integradas",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "integrated-execution",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/execution-role/supervisor.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/execution-role/supervisor.md",
+      "purpose": "responsabilidades exclusivas do Supervisor designado",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "active-supervisor",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/execution-role/worker.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/execution-role/worker.md",
+      "purpose": "responsabilidades exclusivas do Worker despachado",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "active-worker-dispatch",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/execution-role/operations.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/resources/execution-role/operations.ts",
+      "purpose": "operações por capacidade do anfitrião e hash de escopo SW-HYBRID v1",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "integrated-role-operation",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/resources/execution-role/operations.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/resources/execution-role/route.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/resources/execution-role/route.ts",
+      "purpose": "resolução offline de papel e leitura seletiva pelo anfitrião",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "execution-role-resolution",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/resources/execution-role/route.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/resources/external-tools.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/external-tools.md",
+      "purpose": "contrato condicional de terceiros MCP e ferramentas",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "third-party-or-external-tool",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/editorial-authoring.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/editorial-authoring.md",
+      "purpose": "contrato condicional de edição autoral e inteligibilidade",
+      "roles": ["final", "constructor"],
+      "condition": "editorial-authoring-or-revision",
+      "ownership": "managed",
+      "validation": ["source-exists", "destination-unique", "integrity-at-build"]
+    },
+    {
+      "path": ".ia.rules/resources/editorial-review.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/editorial-review.md",
+      "purpose": "contrato read-only de revisão editorial portável por diff",
+      "roles": ["final", "constructor"],
+      "condition": "changed-document-editorial-review",
+      "ownership": "managed",
+      "validation": ["source-exists", "destination-unique", "integrity-at-build"]
+    },
+    {
+      "path": ".ia.rules/resources/spoken-normalization.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/spoken-normalization.md",
+      "purpose": "contrato condicional de normalização semântico-fonética",
+      "roles": ["final", "constructor"],
+      "condition": "spoken-representation-or-tts-normalization",
+      "ownership": "managed",
+      "validation": ["source-exists", "destination-unique", "integrity-at-build"]
+    },
+    {
+      "path": ".ia.rules/resources/context-cost-audit.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/context-cost-audit.md",
+      "purpose": "contrato e rota da Skill futura de auditoria de custo contextual",
+      "roles": ["final", "constructor"],
+      "condition": "context-token-route-memory-state-recovery-audit",
+      "ownership": "managed",
+      "validation": ["source-exists", "destination-unique", "integrity-at-build"]
+    },
+    {
+      "path": ".ia.rules/resources/long-running.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/long-running.md",
+      "purpose": "contrato condicional de execução longa e retomada",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "long-running-operation",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/scripts.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/scripts.md",
+      "purpose": "papel, recurso ou cenario condicional reutilizavel",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "applicable-role-or-scenario",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/skills.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/skills.md",
+      "purpose": "contrato condicional de Skills",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "skill-lifecycle",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/subagents.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/subagents.md",
+      "purpose": "contrato condicional de Subagents",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "subagent-lifecycle",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/traceability.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/traceability.md",
+      "purpose": "papel, recurso ou cenario condicional reutilizavel",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "applicable-role-or-scenario",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/workflows.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/workflows.md",
+      "purpose": "papel, recurso ou cenario condicional reutilizavel",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "applicable-role-or-scenario",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/roles/constructor.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/roles/constructor.md",
+      "purpose": "papel, recurso ou cenario condicional reutilizavel",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "applicable-role-or-scenario",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/roles/final.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/roles/final.md",
+      "purpose": "papel, recurso ou cenario condicional reutilizavel",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "applicable-role-or-scenario",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/runtime/runtime-matrix.json",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/runtime/runtime-matrix.json",
+      "purpose": "matriz estruturada de runtimes e toolchain por recurso",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build",
+        "runtime-compatible"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/application-update/scenario.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/application-update/scenario.md",
+      "purpose": "papel, recurso ou cenario condicional reutilizavel",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "applicable-role-or-scenario",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/application-update/scripts/application-update.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/scenarios/application-update/scripts/application-update.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/scenarios/application-update/scripts/application-update.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/scenarios/content-publication/scenario.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/content-publication/scenario.md",
+      "purpose": "papel, recurso ou cenario condicional reutilizavel",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "applicable-role-or-scenario",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/governance/constructor-operation.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/governance/constructor-operation.md",
+      "purpose": "papel, recurso ou cenario condicional reutilizavel",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "applicable-role-or-scenario",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/governance/readme/scenario.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/governance/readme/scenario.md",
+      "purpose": "manutenção permanente do README",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "README authoring",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/governance/rcf/scenario.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/governance/rcf/scenario.md",
+      "purpose": "organização e manutenção do RCF modular",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "RCF planning",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/governance/repository-layout/scenario.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/governance/repository-layout/scenario.md",
+      "purpose": "destinos, reservas e organização de componentes",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "repository layout decision",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/web/institutional-site/scenario.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/web/institutional-site/scenario.md",
+      "purpose": "requisitos condicionais de site institucional",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "institutional site creation",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/content-publication/documentation-portal/scenario.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/content-publication/documentation-portal/scenario.md",
+      "purpose": "geração e histórico do portal documental",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "documentation portal generation",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/governance/multiple-targets/scenario.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/governance/multiple-targets/scenario.md",
+      "purpose": "organização e verificação de múltiplos targets",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "multiple build targets",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/governance/normative-editing/scenario.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/governance/normative-editing/scenario.md",
+      "purpose": "edição normativa contínua em repositórios Final e Construtor",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "applicable-role-or-scenario",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/governance/issue-lifecycle.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/governance/issue-lifecycle.md",
+      "purpose": "papel, recurso ou cenario condicional reutilizavel",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "applicable-role-or-scenario",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/governance/official-gap.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/governance/official-gap.md",
+      "purpose": "papel, recurso ou cenario condicional reutilizavel",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "applicable-role-or-scenario",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/governance/refused-decisions.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/governance/refused-decisions.md",
+      "purpose": "papel, recurso ou cenario condicional reutilizavel",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "applicable-role-or-scenario",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/governance/request-lifecycle.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/governance/request-lifecycle.md",
+      "purpose": "papel, recurso ou cenario condicional reutilizavel",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "applicable-role-or-scenario",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/governance/state-and-todo.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/governance/state-and-todo.md",
+      "purpose": "cenário condicional de estado memória correção migração e TODO",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "state-memory-fix-migration-or-todo",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/governance/scripts/normative-graph.py",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/scenarios/governance/scripts/normative-graph.py",
+      "purpose": "indexador e tokenizador normativo exato",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "normative-routing-or-validation",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build",
+        "exact-tokenizer"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/governance/scripts/requirements-normative-graph.txt",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/scenarios/governance/scripts/requirements-normative-graph.txt",
+      "purpose": "dependência exata do indexador normativo",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "normative-routing-or-validation",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/governance/upstream-sharing/scenario.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/governance/upstream-sharing/scenario.md",
+      "purpose": "papel, recurso ou cenario condicional reutilizavel",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "applicable-role-or-scenario",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/release/capabilities/package-registry.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/release/capabilities/package-registry.md",
+      "purpose": "papel, recurso ou cenario condicional reutilizavel",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "applicable-role-or-scenario",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/release/scenario.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/release/scenario.md",
+      "purpose": "papel, recurso ou cenario condicional reutilizavel",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "applicable-role-or-scenario",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/release/scripts/package-registry.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/scenarios/release/scripts/package-registry.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/scenarios/release/scripts/package-registry.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/scenarios/release/scripts/release-hooks.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/scenarios/release/scripts/release-hooks.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/scenarios/release/scripts/release-hooks.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/scenarios/release/scripts/release-publish-resume.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/scenarios/release/scripts/release-publish-resume.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/scenarios/release/scripts/release-publish-resume.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/scenarios/release/scripts/release-publish.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/scenarios/release/scripts/release-publish.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/scenarios/release/scripts/release-publish.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/scenarios/release/scripts/release-workflow.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/scenarios/release/scripts/release-workflow.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/scenarios/release/scripts/release-workflow.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/scenarios/web/page-like/capabilities/browser.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/web/page-like/capabilities/browser.md",
+      "purpose": "papel, recurso ou cenario condicional reutilizavel",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "applicable-role-or-scenario",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/web/page-like/capabilities/editorial.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/web/page-like/capabilities/editorial.md",
+      "purpose": "papel, recurso ou cenario condicional reutilizavel",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "applicable-role-or-scenario",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/visual/interface.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/visual/interface.md",
+      "purpose": "Planejamento, prototipação e validação de UX/UI",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "interface-design-or-implementation",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/design.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/design.md",
+      "purpose": "conceber mecânicas e experiência de jogo",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-design",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/production.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/production.md",
+      "purpose": "planejar ou reorganizar produção de jogo",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-production",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/prototype.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/prototype.md",
+      "purpose": "experimentar uma hipótese jogável",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-prototype",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/balance.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/balance.md",
+      "purpose": "ajustar desafio, recompensas ou economia de jogo",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-balance",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/levels.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/levels.md",
+      "purpose": "construir nível ou tutorial jogável",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-levels",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/feel.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/feel.md",
+      "purpose": "regular sensação de controle e câmera jogável",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-feel",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/access.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/access.md",
+      "purpose": "remover barreiras de interação em jogo",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-access",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/playtest.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/playtest.md",
+      "purpose": "avaliar uma experiência jogável com pessoas",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-playtest",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/art.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/art.md",
+      "purpose": "definir estilo ou legibilidade de arte de jogo",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-art",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/assets.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/assets.md",
+      "purpose": "produzir e importar sprites, texturas ou modelos",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-assets",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/animation.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/animation.md",
+      "purpose": "animar personagem, objeto ou transição jogável",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-animation",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/audio.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/audio.md",
+      "purpose": "projetar áudio adaptativo de jogo",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-audio",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/story.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/story.md",
+      "purpose": "escrever enredo interativo, personagem ou mundo jogável",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-story",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/engine.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/engine.md",
+      "purpose": "selecionar engine ou ferramentas de produção de jogo",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-engine",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/architecture.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/architecture.md",
+      "purpose": "codificar sistemas de gameplay",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-architecture",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/simulation.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/simulation.md",
+      "purpose": "implementar física, colisão ou atualização temporal",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-simulation",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/performance.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/performance.md",
+      "purpose": "otimizar renderização ou execução de jogo",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-performance",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/netcode.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/netcode.md",
+      "purpose": "projetar partida multijogador ou sincronizar ações",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-netcode",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/npc.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/npc.md",
+      "purpose": "definir decisão ou navegação de NPC",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-npc",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/procedural.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/procedural.md",
+      "purpose": "gerar níveis, regras ou conteúdo procedural",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-procedural",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/creation.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/creation.md",
+      "purpose": "empregar IA para projetar, planejar ou implementar jogos",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-creation",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/synthetic.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/synthetic.md",
+      "purpose": "gerar ativos visuais ou movimento com IA",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-synthetic",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/dialogue.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/dialogue.md",
+      "purpose": "gerar diálogos, missões ou respostas em tempo de jogo",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-dialogue",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/qa.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/qa.md",
+      "purpose": "automatizar teste de jogabilidade ou sessão",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-qa",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/saves.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/saves.md",
+      "purpose": "salvar ou migrar progresso de jogo",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-saves",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/delivery.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/delivery.md",
+      "purpose": "preparar build e lançamento jogável",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-delivery",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/game/live.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/game/live.md",
+      "purpose": "operar serviço de jogo e eventos após lançamento",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "game-live",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/optimization.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/optimization.md",
+      "purpose": "Eficiência da fonte à entrega",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "optimization",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/distributed/scenario.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/distributed/scenario.md",
+      "purpose": "Comunicação entre dispositivos e exibição secundária",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "distributed",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/web/page-like/capabilities/webapp.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/web/page-like/capabilities/webapp.md",
+      "purpose": "Ciclo e aprovação da interface WebApp",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "webapp",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/web/page-like/capabilities/components.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/web/page-like/capabilities/components.md",
+      "purpose": "Seleção e isolamento de componentes e ícones Web",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "web-components",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/visual/precision.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/visual/precision.md",
+      "purpose": "cenário condicional de precisão visual para imagem PDF e Web",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "visual-image-pdf-or-web-validation",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/web/page-like/capabilities/static-hosting.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/web/page-like/capabilities/static-hosting.md",
+      "purpose": "papel, recurso ou cenario condicional reutilizavel",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "applicable-role-or-scenario",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/scenarios/web/page-like/scenario.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/web/page-like/scenario.md",
+      "purpose": "papel, recurso ou cenario condicional reutilizavel",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "applicable-role-or-scenario",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/workflows/github/normative-graph.yml",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/workflows/github/normative-graph.yml",
+      "purpose": "workflow distribuível de mapa normativo",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "normative-graph-applicable",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/workflows/github/rcf-trace.yml",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/workflows/github/rcf-trace.yml",
+      "purpose": "workflow distribuível de rastreabilidade RCF",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "rcf-trace-applicable",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/workflows/index.json",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/workflows/index.json",
+      "purpose": "índice canônico de workflows distribuíveis",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/clients/codex/validation-audit.toml",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/clients/codex/validation-audit.toml",
+      "purpose": "modelo neutro oficial do adaptador Codex",
+      "roles": ["final", "constructor"],
+      "condition": "unit-install-requested",
+      "ownership": "managed",
+      "validation": ["source-exists", "destination-unique", "integrity-at-build", "official-client-schema"],
+      "unit": {"id":"validation-audit","kind":"adapter","version":"1.0.0","license":"MPL-2.0","trust":"first-party-reviewed","clients":["codex"]}
+    },
+    {
+      "path": ".ia.rules/clients/github-copilot/validation-audit.agent.md",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/clients/github-copilot/validation-audit.agent.md",
+      "purpose": "modelo neutro oficial do adaptador GitHub Copilot",
+      "roles": ["final", "constructor"],
+      "condition": "unit-install-requested",
+      "ownership": "managed",
+      "validation": ["source-exists", "destination-unique", "integrity-at-build", "official-client-schema"],
+      "unit": {"id":"validation-audit","kind":"adapter","version":"1.0.0","license":"MPL-2.0","trust":"first-party-reviewed","clients":["github-copilot"]}
+    },
+    {
+      "path": ".ia.rules/skills/governed-state/SKILL.md",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/skills/governed-state/SKILL.md",
+      "purpose": "Skill generalista de estado e TODO governados",
+      "roles": ["final", "constructor"],
+      "condition": "state-todo-or-resume",
+      "ownership": "managed",
+      "validation": ["source-exists", "destination-unique", "integrity-at-build", "skill-frontmatter"],
+      "unit": {"id":"governed-state","kind":"skill","version":"1.0.0","license":"MPL-2.0","trust":"first-party-reviewed","clients":["codex","github-copilot"]}
+    },
+    {
+      "path": ".ia.rules/skills/governed-state/descriptor.json",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/skills/governed-state/descriptor.json",
+      "purpose": "descriptor fechado da Skill governed-state",
+      "roles": ["final", "constructor"],
+      "condition": "state-todo-or-resume",
+      "ownership": "managed",
+      "validation": ["source-exists", "destination-unique", "integrity-at-build", "skill-schema"],
+      "unit": {"id":"governed-state","kind":"skill","version":"1.0.0","license":"MPL-2.0","trust":"first-party-reviewed","clients":["codex","github-copilot"]}
+    },
+    {
+      "path": ".ia.rules/skills/visual-evidence/SKILL.md",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/skills/visual-evidence/SKILL.md",
+      "purpose": "Skill generalista de evidência visual",
+      "roles": ["final", "constructor"],
+      "condition": "visual-image-pdf-or-web-validation",
+      "ownership": "managed",
+      "validation": ["source-exists", "destination-unique", "integrity-at-build", "skill-frontmatter"],
+      "unit": {"id":"visual-evidence","kind":"skill","version":"1.0.0","license":"MPL-2.0","trust":"first-party-reviewed","clients":["codex","github-copilot"]}
+    },
+    {
+      "path": ".ia.rules/skills/visual-evidence/descriptor.json",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/skills/visual-evidence/descriptor.json",
+      "purpose": "descriptor fechado da Skill visual-evidence",
+      "roles": ["final", "constructor"],
+      "condition": "visual-image-pdf-or-web-validation",
+      "ownership": "managed",
+      "validation": ["source-exists", "destination-unique", "integrity-at-build", "skill-schema"],
+      "unit": {"id":"visual-evidence","kind":"skill","version":"1.0.0","license":"MPL-2.0","trust":"first-party-reviewed","clients":["codex","github-copilot"]}
+    },
+    {
+      "path": ".ia.rules/skills/context-cost-audit/SKILL.md",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/skills/context-cost-audit/SKILL.md",
+      "purpose": "Skill generalista de auditoria experimental de custo contextual",
+      "roles": ["final", "constructor"],
+      "condition": "context-cost-audit-requested",
+      "ownership": "managed",
+      "validation": ["source-exists", "destination-unique", "integrity-at-build", "skill-frontmatter"],
+      "unit": {"id":"context-cost-audit","kind":"skill","version":"1.0.0","license":"MPL-2.0","trust":"first-party-reviewed","clients":["codex","github-copilot"]}
+    },
+    {
+      "path": ".ia.rules/skills/context-cost-audit/descriptor.json",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/skills/context-cost-audit/descriptor.json",
+      "purpose": "descriptor fechado da Skill context-cost-audit",
+      "roles": ["final", "constructor"],
+      "condition": "context-cost-audit-requested",
+      "ownership": "managed",
+      "validation": ["source-exists", "destination-unique", "integrity-at-build", "skill-schema"],
+      "unit": {"id":"context-cost-audit","kind":"skill","version":"1.0.0","license":"MPL-2.0","trust":"first-party-reviewed","clients":["codex","github-copilot"]}
+    },
+    {
+      "path": ".ia.rules/skills/context-cost-audit/references/experiment-contract.md",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/skills/context-cost-audit/references/experiment-contract.md",
+      "purpose": "contrato sob demanda do experimento contextual",
+      "roles": ["final", "constructor"],
+      "condition": "context-cost-audit-experiment-preparation",
+      "ownership": "managed",
+      "validation": ["source-exists", "destination-unique", "integrity-at-build", "skill-resource-declared"],
+      "unit": {"id":"context-cost-audit","kind":"skill","version":"1.0.0","license":"MPL-2.0","trust":"first-party-reviewed","clients":["codex","github-copilot"]}
+    },
+    {
+      "path": ".ia.rules/skills/context-cost-audit/scripts/context_cost_audit.py",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/skills/context-cost-audit/scripts/context_cost_audit.py",
+      "purpose": "medição determinística, combinações e relatório de custo contextual",
+      "roles": ["final", "constructor"],
+      "condition": "context-cost-audit-experiment-execution",
+      "ownership": "managed",
+      "validation": ["source-exists", "destination-unique", "integrity-at-build", "python-native-documentation", "context-cost-fixtures"],
+      "unit": {"id":"context-cost-audit","kind":"skill","version":"1.0.0","license":"MPL-2.0","trust":"first-party-reviewed","clients":["codex","github-copilot"]}
+    },
+    {
+      "path": ".ia.rules/subagents/validation-audit/descriptor.json",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/subagents/validation-audit/descriptor.json",
+      "purpose": "descriptor least-privilege do Subagent de auditoria",
+      "roles": ["final", "constructor"],
+      "condition": "independent-long-validation",
+      "ownership": "managed",
+      "validation": ["source-exists", "destination-unique", "integrity-at-build", "subagent-schema"],
+      "unit": {"id":"validation-audit","kind":"subagent","version":"1.0.0","license":"MPL-2.0","trust":"first-party-reviewed","clients":["codex","github-copilot"]}
+    },
+    {
+      "path": ".ia.rules/units/catalog.json",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/units/catalog.json",
+      "purpose": "catálogo positivo de unidades e clientes suportados",
+      "roles": ["final", "constructor"],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": ["source-exists", "destination-unique", "integrity-at-build", "catalog-schema"],
+      "unit": {"id":"catalog","kind":"catalog","version":"1","license":"MPL-2.0","trust":"first-party-reviewed","clients":["codex","github-copilot"]}
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/unit-manager.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/unit-manager.ts",
+      "purpose": "validação descoberta e instalação transacional de unidades",
+      "roles": ["final", "constructor"],
+      "condition": "managed-command-or-unit-install",
+      "ownership": "managed",
+      "validation": ["source-exists", "destination-unique", "integrity-at-build", "transactional-install"],
+      "language": "typescript",
+      "artifact": {"destination":".ia.rules/core/runtime/scripts/unit-manager.js","format":"commonjs","target":"node24","builder":"typescript@7.0.2+esbuild@0.28.1"}
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/long-running.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/long-running.ts",
+      "purpose": "execução longa orientada a eventos com estado e timeout observado",
+      "roles": ["final", "constructor"],
+      "condition": "long-running-command",
+      "ownership": "managed",
+      "validation": ["source-exists", "destination-unique", "integrity-at-build", "event-driven-wait"],
+      "language": "typescript",
+      "artifact": {"destination":".ia.rules/core/runtime/scripts/long-running.js","format":"commonjs","target":"node24","builder":"typescript@7.0.2+esbuild@0.28.1"}
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/editorial-authoring.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/editorial-authoring.ts",
+      "purpose": "aplicação rastreável de planos editoriais com preservação autoral e hooks opcionais",
+      "roles": ["final", "constructor"],
+      "condition": "editorial-authoring-runtime",
+      "ownership": "managed",
+      "validation": ["source-exists", "destination-unique", "integrity-at-build", "editorial-authoring-fixtures"],
+      "language": "typescript",
+      "artifact": {"destination":".ia.rules/core/runtime/scripts/editorial-authoring.js","format":"commonjs","target":"node24","builder":"typescript@7.0.2+esbuild@0.28.1"}
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/spoken-normalization.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/spoken-normalization.ts",
+      "purpose": "normalização semântico-fonética pt-BR desacoplada de sintetizador",
+      "roles": ["final", "constructor"],
+      "condition": "spoken-normalization-runtime",
+      "ownership": "managed",
+      "validation": ["source-exists", "destination-unique", "integrity-at-build", "spoken-normalization-fixtures"],
+      "language": "typescript",
+      "artifact": {"destination":".ia.rules/core/runtime/scripts/spoken-normalization.js","format":"commonjs","target":"node24","builder":"typescript@7.0.2+esbuild@0.28.1"}
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/visual-evidence.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/visual-evidence.ts",
+      "purpose": "operações visuais mecânicas sem dependência oculta",
+      "roles": ["final", "constructor"],
+      "condition": "visual-image-pdf-or-web-validation",
+      "ownership": "managed",
+      "validation": ["source-exists", "destination-unique", "integrity-at-build", "visual-fixtures"],
+      "language": "typescript",
+      "artifact": {"destination":".ia.rules/core/runtime/scripts/visual-evidence.js","format":"commonjs","target":"node24","builder":"typescript@7.0.2+esbuild@0.28.1"}
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/state-manager.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/state-manager.ts",
+      "purpose": "migração inspeção e projeção do estado canônico",
+      "roles": ["final", "constructor"],
+      "condition": "governed-state-transition",
+      "ownership": "managed",
+      "validation": ["source-exists", "destination-unique", "integrity-at-build", "canonical-state"],
+      "language": "typescript",
+      "artifact": {"destination":".ia.rules/core/runtime/scripts/state-manager.js","format":"commonjs","target":"node24","builder":"typescript@7.0.2+esbuild@0.28.1"}
+    },
+    {
+      "path": "AGENTS.md",
+      "profile": "consumer-core",
+      "destination": "AGENTS.md",
+      "purpose": "norma, contrato ou manifesto comum",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/agents.inc.md",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/agents.inc.md",
+      "purpose": "Norma operacional integral carregada somente pelos gatilhos de fallback",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "normative-fallback",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": "INIT-REPO.md",
+      "profile": "consumer-bootstrap",
+      "destination": "INIT-REPO.md",
+      "purpose": "bootstrap normativo autorizado",
+      "roles": [
+        "final"
+      ],
+      "condition": "repository-initialization",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/editorial-review.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/editorial-review.ts",
+      "purpose": "seleção editorial por diff e preparação de pacote somente leitura",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "editorial-review",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build",
+        "editorial-review-fixtures"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/editorial-review.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/workflows/github/editorial-review.yml",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/workflows/github/editorial-review.yml",
+      "purpose": "workflow opt-in de revisão editorial por diff",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "editorial-review",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/document-markdown.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/document-markdown.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/document-markdown.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1",
+        "bundle": true
+      }
+    },
+    {
+      "path": ".ia.rules/scenarios/content-publication/scripts/documentation-portal.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/scenarios/content-publication/scripts/documentation-portal.ts",
+      "purpose": "runtime reutilizavel no destino",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "managed-command-or-scenario-runtime",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/scenarios/content-publication/scripts/documentation-portal.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    }
+  ],
+  "integrity": {
+    "algorithm": "sha256",
+    "timing": "build"
+  }
+}

@@ -1,0 +1,7 @@
+# Destinos e organização do repositório
+
+Aplique quando a tarefa precisar decidir onde criar, gerar, copiar ou mover conteúdo. Inspecione contratos, nomes e caminhos reservados na raiz e nos componentes, entrypoints, convenções da linguagem e fluxos de build e publicação. Para cada componente, escolha o destino convencional livre e registre o destino efetivo e o fallback previsível em caso de colisão. Preserve caminhos exigidos pelo negócio e pela plataforma.
+
+A documentação pode ocupar `docs/`, `.docs/` ou `_docs/`. A estrutura do RCF segue sua entrada e convenção próprias em `../rcf/scenario.md` quando houver alteração do RCF. Site e demo podem ocupar `.site/`, `_site/`, `.demo/` ou `_demo/`. Produto pode usar `src/` diretamente ou componente próprio como `.<produto>/` ou `_<produto>/`. São exemplos adaptáveis. Quando produto, site e demo coexistirem, separe suas implementações e ativos. Cada componente pode ter seus próprios diretórios de fonte, scripts e ativos, com integração no repositório. Centralize configuração transversal em fonte descobrível e delimite sobreposições por componente.
+
+Distinga documentação técnica, orientação de uso e RCF. Para usuários técnicos e leigos, organize explicações progressivas com exemplos suficientes e linguagem clara e concisa. Aplique publicação e hospedagem apenas aos componentes que as exigirem, preservando os comandos e fluxos vigentes. Valide reservas, fallback, produto direto e aninhado, coexistência parcial e exceções locais pela configuração e pela saída real.

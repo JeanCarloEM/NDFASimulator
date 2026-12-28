@@ -1,0 +1,60 @@
+{
+  "schema": "agents-workflows/v1",
+  "version": 1,
+  "generated": false,
+  "workflows": [
+    {
+      "id": "normative-graph",
+      "purpose": "validar e regenerar índice, custos e mapa normativo",
+      "scope": "repositório final ou construtor com fontes normativas",
+      "source": ".ia.rules/workflows/github/normative-graph.yml",
+      "destination": ".github/workflows/agents-normative-graph.yml",
+      "trigger": "push normativo ou workflow_dispatch",
+      "dependencies": [
+        "python>=3.9",
+        "tiktoken==0.13.0",
+        ".ia.rules/scenarios/governance/scripts/normative-graph.py"
+      ],
+      "permissions": [
+        "contents:write"
+      ],
+      "install": "managed-copy",
+      "sha256": "69f90bd7ac9b518546e74f8fc3e6fce6c42018e6431d2f4b90e8c4903c0c5d90"
+    },
+    {
+      "id": "rcf-trace",
+      "purpose": "sincronizar sentença RCF com commit material em segunda fase",
+      "scope": "repositório com RCF e implementação material",
+      "source": ".ia.rules/workflows/github/rcf-trace.yml",
+      "destination": ".github/workflows/agents-rcf-trace.yml",
+      "trigger": "workflow_dispatch após commit material",
+      "dependencies": [
+        "node>=24",
+        ".ia.rules/core/runtime/scripts/rcf-trace.js",
+        ".ia.rules/scenarios/content-publication/scripts/documentation-portal.js"
+      ],
+      "permissions": [
+        "contents:write"
+      ],
+      "install": "managed-copy",
+      "sha256": "fbfdae00e14c2f0441db09f98ecbd66a939949f4c1dae1ee38180476696eae0d"
+    },
+    {
+      "id": "editorial-review",
+      "purpose": "preparar revisão dos documentos alterados",
+      "scope": "consumidor editorial com política local explícita",
+      "source": ".ia.rules/workflows/github/editorial-review.yml",
+      "destination": ".github/workflows/agents-editorial-review.yml",
+      "trigger": "workflow_dispatch opt-in",
+      "dependencies": [
+        "node>=24",
+        ".ia.rules/core/runtime/scripts/editorial-review.js"
+      ],
+      "permissions": [
+        "contents:read"
+      ],
+      "install": "managed-copy",
+      "sha256": "a61d8cf60c0ffe965baa74844baea7a484c971f6592f0d00e858d47b77a85051"
+    }
+  ]
+}

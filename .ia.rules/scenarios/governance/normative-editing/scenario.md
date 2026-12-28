@@ -1,0 +1,11 @@
+# Edição normativa contínua
+
+Identidade normativa: `scenario.normative-editing`; cenário técnico; tipo: folha. Aplicar em toda edição normativa autorizada, nos papéis Final e Construtor. Edição autoral e auditoria experimental têm gatilhos próprios.
+
+## 1. Edição normativa contínua
+
+Em toda criação, correção, ampliação, revisão ou reorganização normativa, o responsável DEVE aplicar otimização agressiva e não regressiva no construtor e em cada projeto consumidor que adote a Norma. Abrange AGENTS.md, associados e extensões autorizadas, RCF e RFC normativa adotada. DEVE preservar autoridade, particularidades locais e perfis editoriais conforme `MN-DENS` e `MN-PRES`, inclusive exigibilidade, intensidade, exemplos delimitadores, condições, exceções, precedência e decisões. Só PODE dispensar definição após comprovar compreensão inequívoca pelos modelos pertinentes. Na dúvida, DEVE preservá-la.
+
+Antes de editar, DEVE registrar base original, último conteúdo aprovado, escopo, leitores e efeito pretendido. DEVE comparar texto, localização, granularidade, rotas, carga seletiva e reuso no caminho completo afetado, inclusive recuperação, implementar a opção viável de melhor custo líquido e atualizar referências, consumidores e validações. Para aceitar, DEVE confrontar ambas as bases, demonstrar decisões preservadas e requisitos novos atendidos, medir tokens/bytes e leituras representativas e distinguir estimativas de efeitos observados sobre contexto, I/O, memória, processamento, latência, manutenção e custo pago. Crescimento indispensável exige justificativa. Perda normativa ou piora injustificada bloqueia o ciclo. DEVE registrar evidência e alternativas rejeitadas proporcionalmente ao impacto, reaproveitar medições válidas e reavaliar a comparação afetada quando mudar a rota ou o corpus.
+
+DEVE avaliar centralização do comum, especialização por papel, segregação de histórico/logs e nós intermediários, híbridos ou folhas conforme o gatilho. Só PODE mover, fragmentar ou retirar conteúdo com ganho líquido comprovado, recuperação integral e acesso às exceções. DEVE incorporar as melhorias aprovadas na mesma evolução autorizada, respeitando o âmbito do RCF e a autoridade da raiz.

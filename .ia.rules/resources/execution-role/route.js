@@ -1,0 +1,10 @@
+// Autor: JeanCarloEM.com
+// Site do Autor: https://jeancarloem.com
+// Repositorio: https://github.com/jcempro/agents.md
+// Licenca: Mozilla Public License 2.0
+// Site da Licenca: https://www.mozilla.org/MPL/2.0/
+// Resumo da Licenca: uso, copia, modificacao e distribuicao permitidos conforme os termos da MPL-2.0.
+// Disclaimer: fornecido AS IS, sem garantias de qualquer tipo.
+// Gerado de: src/.ia.rules/resources/execution-role/route.ts; TypeScript 7.0.2 + esbuild 0.28.1; Node 24+.
+
+const{readFileSync:f,realpathSync:l}=require("node:fs"),d=require("node:path"),m=Object.freeze({SOBERANO:[],SUPERVISOR:["shared.md","supervisor.md"],LOCALWORKER:["shared.md","worker.md"]}),c=/^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/iu;function u(e,s){const r=t=>({role:null,reason:t,modules:[]});if(!e||e.version!==1||typeof e.runId!="string"||!e.runId.trim())return r("lançamento ausente ou inválido");if(typeof e.repoPath!="string"||!d.isAbsolute(e.repoPath))return r("raiz ausente");try{if(d.relative(l.native(s),l.native(e.repoPath))!=="")return r("raiz divergente")}catch{return r("raiz indisponível")}const{autonomous:n,supervisor:a,dispatch:o}=e;if(typeof n!="boolean"||Number(n)+ +(a!==void 0)+ +(o!==void 0)!==1)return r("atribuições ausentes ou conflitantes");let i="SOBERANO";if(!n){const t=a??o;if(!t||t.runId!==e.runId||typeof t.threadId!="string"||!c.test(t.threadId))return r("atribuição sem vínculo com a execução e a conversa");if(o!==void 0&&(typeof o.jobId!="string"||!c.test(o.jobId)))return r("despacho sem job válido");i=o===void 0?"SUPERVISOR":"LOCALWORKER"}return{role:i,modules:[...m[i]]}}function p(e,s){const r=u(e,s);return{...r,rules:r.modules.map(n=>f(d.join(__dirname,n),"utf8"))}}if(require.main===module)try{if(process.argv.length>3||process.argv[2]&&process.argv[2]!=="--load")throw new Error("opção inválida");const e=JSON.parse(f(3,"utf8")),r=(process.argv[2]==="--load"?p:u)(e,process.cwd());console.log(JSON.stringify(r)),r.role||(process.exitCode=2)}catch{console.log(JSON.stringify({role:null,reason:"metadados de lançamento indisponíveis",modules:[]})),process.exitCode=2}module.exports={loadExecutionRole:p,resolveExecutionRole:u};

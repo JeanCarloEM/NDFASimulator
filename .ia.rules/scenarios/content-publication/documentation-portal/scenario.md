@@ -1,0 +1,9 @@
+# Geração e histórico do portal documental
+
+Aplique ao gerar, manter, publicar ou verificar o portal. Componha o cenário web e, na publicação, `../scenario.md`. Identifique fontes Markdown de documentação e RCF, revisão de origem e configurações. A origem pode ser o repositório do produto ou outro repositório autorizado e identificado por revisão. Gere ou transpile as fontes automaticamente e incorpore documentação nativa pertinente, como JSDoc e ShellDoc. Priorize gerador aberto, ativo, seguro e consolidado, com apresentação profissional e responsiva. Justifique adaptações.
+
+O construtor DEVE prover seleção configurável de fontes, detecção de mudanças reais, geração, associação às releases, empacotamento e publicação pelos hooks oficiais. Mantenha o vínculo verificável entre fontes, revisão, estado gerado e release. Não mantenha cópias manuais divergentes. Use o conteúdo documental e do RCF para distinguir estados, inclusive mudanças que afetem somente o RCF. Identidade da tag, relógio de build ou nome do ZIP não comprovam mudança documental.
+
+A entrada não versionada DEVE abrir automaticamente `latest`, o último estado documental publicado. Um seletor discreto, perceptível e acessível apresenta ao menos os dez estados distintos mais recentes quando existirem, ou todos se houver menos. Associe cada estado à release que o publicou. Releases com conteúdo idêntico mantêm sua associação ao conteúdo e não multiplicam opções. Com seis releases e três estados distintos, mostre três opções. Havendo releases, omita a branch do seletor. Apenas na ausência de releases use `main` ou `master` conforme a branch comprovada.
+
+O ZIP individual de cada release segue `../../release/scenario.md`. Verifique zero releases, dez ou mais estados, estados repetidos, mudanças esparsas, origem separada, links, abertura em latest, uso do seletor por teclado e recuperação de falhas sem efeito duplicado.
