@@ -1,0 +1,1 @@
+Normatize o desacoplamento total do núcleo e a UI embora se mantenham plenamente integraveis.
