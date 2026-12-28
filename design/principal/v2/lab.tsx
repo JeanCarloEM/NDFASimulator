@@ -1,12 +1,12 @@
 /*! NDFASimulator · JeanCarloEM.com · SPDX-License-Identifier: MPL-2.0 · https://www.mozilla.org/MPL/2.0/ · https://github.com/JeanCarloEM/NDFASimulator · P7–P15 · FT-008 */
 import cytoscape from 'cytoscape'
 import '@awesome.me/webawesome/dist/components/button/button.js'
-import {faBookOpen,faTable,faLayerGroup,faMagnifyingGlass,faDiagramProject,faExpand,faMinus,faPlus,faCompress,faCrosshairs,faBackwardStep,faForwardStep,faChevronRight,faChevronLeft,faPlay,faPause,faClockRotateLeft} from '@fortawesome/free-solid-svg-icons'
+import {faBookOpen,faTable,faLayerGroup,faMagnifyingGlass,faDiagramProject,faExpand,faMinus,faPlus,faCompress,faCrosshairs,faBackwardStep,faForwardStep,faChevronRight,faChevronLeft,faPlay,faPause,faClockRotateLeft,faMoon,faSun} from '@fortawesome/free-solid-svg-icons'
 import models from '../v1/modelos.json'
 
 /** Seleciona controles do documento local. */
 const el=(id:string):any=>document.getElementById(id)
-const icons={book:faBookOpen,table:faTable,grid:faLayerGroup,search:faMagnifyingGlass,near:faDiagramProject,expand:faExpand,minus:faMinus,plus:faPlus,fit:faCompress,center:faCrosshairs,first:faBackwardStep,last:faForwardStep,prev:faChevronLeft,next:faChevronRight,play:faPlay,pause:faPause,history:faClockRotateLeft}
+const icons={moon:faMoon,sun:faSun,book:faBookOpen,table:faTable,grid:faLayerGroup,search:faMagnifyingGlass,near:faDiagramProject,expand:faExpand,minus:faMinus,plus:faPlus,fit:faCompress,center:faCrosshairs,first:faBackwardStep,last:faForwardStep,prev:faChevronLeft,next:faChevronRight,play:faPlay,pause:faPause,history:faClockRotateLeft}
 /** Insere apenas os ícones importados, mantendo o nome acessível do botão. */
 function icon(b:any,key:string){
  const [w,h,,,path]=icons[key].icon
@@ -66,16 +66,32 @@ function styles():any[]{
  {selector:'.muted',style:{display:'none'}}
  ]
 }
-/** Mantém o tema automático sincronizado com o sistema sem reiniciar a vista. */
+/** Aplica a preferência sem recriar o grafo. O ícone indica o destino da ação. */
 function theme(){
- const mode=el('theme').value
- document.body.classList.toggle('night',mode==='dark'||(mode==='auto'&&system.matches))
+ const dark=mode==='dark'||(mode==='auto'&&system.matches)
+ document.body.classList.toggle('night',dark)
+ const control=el('theme')
+ icon(control,dark?'sun':'moon')
+ control.title=dark?'Ativar tema claro':'Ativar tema escuro'
+ control.setAttribute('aria-label',control.title)
+ el('autoTheme').checked=mode==='auto'
  if(cy)cy.style(styles())
  try{localStorage.setItem('ndfa-demo-theme',mode)}catch{}
 }
-try{el('theme').value=localStorage.getItem('ndfa-demo-theme')||'auto'}catch{}
-el('theme').onchange=theme
-system.addEventListener('change',()=>{if(el('theme').value==='auto')theme()})
+let mode='auto'
+try{
+ const saved=localStorage.getItem('ndfa-demo-theme')
+ if(saved==='light'||saved==='dark')mode=saved
+}catch{}
+el('theme').onclick=()=>{
+ mode=document.body.classList.contains('night')?'light':'dark'
+ theme()
+}
+el('autoTheme').onchange=()=>{
+ mode=el('autoTheme').checked?'auto':(document.body.classList.contains('night')?'dark':'light')
+ theme()
+}
+system.addEventListener('change',()=>{if(mode==='auto')theme()})
 theme()
 /** Distribui exemplos em pequenas grades e o contador em faixas alternadas. */
 function coords(i:number){

@@ -12,7 +12,7 @@ Proposta de 28/12/2026 para avaliação por Jean Carlo EM. A interface usa rotei
 2. Em **Exemplos**, escolha **Termina em 01**. Compare 1101 e 1010. O prefixo aceito pode deixar de ser aceito quando se acrescenta outro símbolo.
 3. Escolha **Ciclo sem consumir símbolos**. O fecho ε já alcança q1 no passo zero. Compare a palavra vazia e a letra a.
 4. No **Contador de 1.000 estados**, procure 999 e selecione **Ativos** para voltar. O botão entre − e + mostra a máquina inteira. Ative **Vizinhança** para acompanhar apenas as ligações diretas. Vá ao fim e compare 999 e 998 repetições.
-5. Use a barra de posição, os controles de passo, o histórico ou a reprodução em três velocidades. Mude o tema durante a leitura. A escolha manual é local quando o navegador permite salvá-la.
+5. Use a barra de posição, os controles de passo, o histórico ou a reprodução em três velocidades. No cabeçalho, toque na lua para escurecer ou no sol para clarear. Para voltar ao modo automático, marque **Seguir tema do sistema** no rodapé. A escolha manual é local quando o navegador permite salvá-la.
 
 [Visão geral do contador](geral.png) · [Recorte no celular em tema escuro](celular.png)
 
@@ -39,4 +39,4 @@ O pacote JS completo passou de 176.716 para 646.711 bytes (44.823 para 195.454 c
 
 ## Reprodução
 
-Para visualizar, basta o checkout. Para reconstruir, entre em `design/principal/v2` com Node 24, npm e Chrome instalado. Execute `npm ci --ignore-scripts`, `npm run build` e `npm test`. A variável `PREVIEW=1` atualiza as três capturas durante o teste. O teste usa Playwright Core e Chrome local. Fontes em lab.tsx e lab.scss. Web Awesome, Font Awesome e Manrope usam as [licenças distribuídas na v1](../v1/README.md). Sem CDN ou instalação para o aluno.
+Para visualizar, basta o checkout. Para reconstruir, entre em `design/principal/v2` com Node 24, npm e Chrome instalado. Execute `npm ci --ignore-scripts`, `npm run build` e `npm test`. A variável `PREVIEW=1` atualiza as quatro capturas durante o teste. O teste usa Playwright Core e Chrome local. Fontes em lab.tsx e lab.scss. Web Awesome, Font Awesome e Manrope usam as [licenças distribuídas na v1](../v1/README.md). Sem CDN ou instalação para o aluno.

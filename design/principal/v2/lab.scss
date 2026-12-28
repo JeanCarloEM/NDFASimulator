@@ -70,7 +70,7 @@ body.wide{overflow:hidden}
 @media(max-width:700px){
  body{font-size:14px}nav{min-height:56px;gap:6px}.brand{font-size:18px}
  button,select,wa-button::part(base){padding:7px 9px;font-size:13px}
- nav .row,.tools .row{gap:5px}nav button svg{display:none}nav select{max-width:110px}
+ nav .row,.tools .row{gap:5px}nav #help svg{display:none}
  .intro{margin:14px 0;gap:10px}.intro .row{width:100%}.intro button{flex:1}
  .tools,.legend,#player,aside section{padding:10px}.tools{gap:6px}.legend{gap:12px;font-size:12px}
  #map{height:clamp(250px,37dvh,330px);background-size:16px 16px}
@@ -82,7 +82,7 @@ body.wide{overflow:hidden}
  #msg p{min-height:0}footer{gap:8px}
 }
 @media(max-width:470px){.playback .row{width:100%;justify-content:space-between}.playback button{flex:1}.playback select{min-height:34px}nav .row{justify-content:space-between}#find input{width:38px}#local svg{display:none}}
-@media(max-width:375px){nav .row{width:100%}nav select{max-width:170px}.tools button{padding-inline:6px}.legend{gap:8px}.intro button{font-size:12px}.intro .row{gap:5px}}
+@media(max-width:375px){nav .row{gap:4px}.tools button{padding-inline:6px}.legend{gap:8px}.intro button{font-size:12px}.intro .row{gap:5px}}
 
 #summary{display:none;background:var(--soft);font-size:14px;padding:10px 14px;line-height:1.4;overflow-wrap:anywhere}
 @media(max-width:1090px){#summary{display:block}}
@@ -93,3 +93,16 @@ body.wide{overflow:hidden}
 #common{font-weight:700;color:var(--accent)}
 #totals{font-weight:700;color:var(--accent)}
 #group{font-size:13px;padding:7px 10px;background:var(--soft);color:var(--accent);border-color:transparent}
+#theme{
+ width:44px;height:44px;padding:0;border-radius:50%;background:#eef2ff;color:#344b85;border-color:#dae3fa;
+ svg{width:19px;height:19px}
+ &:hover{border-color:currentColor}
+}
+.night #theme{color:#ffda82;background:#293647;border-color:#495769}
+.follow{display:inline-flex;align-items:center;gap:7px;min-height:44px;cursor:pointer;font-size:13px}
+.follow input{margin:0;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){
+ #theme{transition:background-color .2s,border-color .2s}
+ #theme svg{animation:reveal .2s ease-out}
+ @keyframes reveal{from{transform:rotate(-25deg) scale(.85)}}
+}

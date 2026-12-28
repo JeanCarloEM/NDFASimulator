@@ -24,6 +24,21 @@ async function verify(){
    await page.waitForFunction(dark=>document.body.classList.contains('night')===dark,colorScheme==='dark',{timeout:5000})
   }
   await preview('laboratorio')
+  const night=()=>page.evaluate(()=>document.body.classList.contains('night'))
+  const originalStep=await field('count').innerText()
+  assert.equal(await field('theme').getAttribute('aria-label'),'Ativar tema escuro')
+  await field('theme').tap()
+  assert.equal(await night(),true)
+  assert.equal(await field('theme').getAttribute('aria-label'),'Ativar tema claro')
+  assert.equal(await field('autoTheme').isChecked(),false)
+  await field('theme').press('Space')
+  assert.equal(await night(),false)
+  await field('theme').press('Enter')
+  assert.equal(await night(),true)
+  await click('autoTheme')
+  assert.equal(await night(),false)
+  assert.equal(await field('count').innerText(),originalStep)
+  await page.evaluate(()=>window.scrollTo(0,0))
   /** Consulta um estado sem alterar o passo corrente. */
   const inspect=async n=>{
    await field('query').fill(String(n))
@@ -83,7 +98,8 @@ async function verify(){
   await preview('geral')
   await click('local');await click('last');await click('prev')
   await page.setViewportSize({width:390,height:880})
-  await field('theme').selectOption('dark')
+  await click('theme')
+  assert.equal(await night(),true)
   await page.waitForTimeout(350)
   await preview('celular')
   assert.match(await field('scope').innerText(),/997/)
@@ -109,7 +125,8 @@ async function verify(){
    for(const width of [320,390,768,1280]){
     await page.setViewportSize({width,height:850})
     for(const mode of ['dark','light']){
-     await field('theme').selectOption(mode)
+     if(await night()!==(mode==='dark'))await click('theme')
+     assert.equal(await night(),mode==='dark')
      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'Refluxo '+[i,width,mode])
      count++
     }

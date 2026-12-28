@@ -1,2 +1,2 @@
-FT-013|origem=FT-001/adendo-07.md|destino=design/principal/v2
-Após FT-012, demonstrar laços e arcos explícitos e compactados. Conferir equivalência entre matriz e grafo, inclusive ε.
+FT-013|status=aguarda-aprovacao|origem=FT-001/adendo-07.md
+Revisar laços individuais e compactação na v2. As cinco transições do exemplo permanecem identificáveis em cinco ou três setas.

@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../v1/base.css"><link rel="stylesheet" href="lab.css"></head>
 <body><header><nav><b class="brand"><svg viewBox="0 0 100 100" aria-hidden="true" class="symbol"><path fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" d="M12 50H28C49 50 41 21 58 21M28 50C49 50 41 79 64 79"/><circle fill="currentColor" cx="12" cy="50" r="12"/><circle fill="currentColor" cx="75" cy="79" r="14"/><circle fill="none" stroke="var(--accent,currentColor)" stroke-width="10" cx="77" cy="21" r="16"/><circle cx="77" cy="21" r="5" fill="var(--accent,currentColor)"/></svg><span>NDFA<span>Simulator</span></span></b><div class="row">
 <button id="help" data-icon="book">Guia</button>
-<select id="theme" aria-label="Tema"><option value="auto">Tema do sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></div></nav></header>
+<button id="theme" aria-label="Ativar tema escuro" type="button"></button></div></nav></header>
 <main>
 <div class="row intro"><div><small>Laboratório de autômatos · Protótipo 02</small>
 <h1 id="title"></h1><p id="goal"></p></div>
@@ -34,7 +34,7 @@
 <div id="events"></div><button id="history" data-icon="history">Ver histórico</button></section>
 </aside>
 </div>
-<footer><span>Prévia com percursos gravados · desenvolvimento com IA</span>
+<footer><label class="follow"><input type="checkbox" id="autoTheme" checked> Seguir tema do sistema</label><span>Prévia com percursos gravados · desenvolvimento com IA</span>
 <a href="../../../docs/legado.html">Legado de 2017 sem IA ou agentes ↗</a><a href="../v1/marca.html">Identidade</a></footer>
 </main>
 <dialog id="catalog"><form method="dialog"><button>Fechar</button></form><h2>Escolha um exemplo</h2><div id="options"></div></dialog>

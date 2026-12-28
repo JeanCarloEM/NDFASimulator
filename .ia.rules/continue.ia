@@ -3,8 +3,12 @@ Marca v1 em design/principal/v1/marca.html. Confirmar proposta, formatos e aplic
 FT-004|status=aguarda-aprovacao|origem=FT-001
 A versão em avaliação é a v2 da FT-008. A v1 permanece como referência histórica. Ver state/contexts/FT-001/master.md.
 FT-005|status=planejada|origem=FT-001
-Somente após aceite da respectiva proposta, executar P10 ou P1–P9 e P11–P23 em _RCF/principal/RCF.md. Homologar em dispositivos e teclado, validar desempenho e fronteira manual, conferir legado e publicação.
+Somente após aceite da respectiva proposta, executar P10 ou P1–P9 e P11–P26 em _RCF/principal/RCF.md. Homologar em dispositivos e teclado, validar desempenho e fronteira manual, conferir legado e publicação.
 FT-008|status=aguarda-aprovacao|origem=FT-001/adendo-04.md
 Após FT-007, avaliar laboratório v2 em design/principal/v2/index.html e README.md. Apenas protótipo. Ver contextos de teste em .ia.rules/state/contexts/FT-001/master.md.
 FT-011|status=aguarda-aprovacao|origem=FT-001/adendo-06.md
 Revisar os rótulos, inspeção e legenda da v2 junto da FT-008. P22 e P23 permanecem obrigatórios para a implementação na FT-005.
+FT-013|status=aguarda-aprovacao|origem=FT-001/adendo-07.md
+Revisar laços individuais e compactação na v2. As cinco transições do exemplo permanecem identificáveis em cinco ou três setas.
+FT-015|status=aguarda-aprovacao|origem=FT-001/adendo-08.md
+Revisar sol/lua e retorno ao tema automático na v2 junto das FT-008, FT-011 e FT-013. Implementação depende do aceite da maquete.
