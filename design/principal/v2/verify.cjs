@@ -30,6 +30,9 @@ async function verify(){
    await field('query').press('Enter')
    return field('inspect').innerText()
   }
+  await inspect(1)
+  assert.equal(await page.locator('#inspect button').filter({hasText:'laço'}).count(),2)
+  await click('group')
   assert.match(await inspect(1),/q1 → q1 \(laço\) · ler “0” ou “1”/)
   const loop=page.locator('#inspect button').filter({hasText:'laço'})
   await loop.press('Enter')
@@ -47,6 +50,29 @@ async function verify(){
   assert.match(await inspect(0),/ω \(letra/)
   await select(4)
   assert.match(await inspect(1),/ε \(sem consumir símbolo\)/)
+  assert.equal(await field('group').isVisible(),false)
+  assert.match(await field('inspect').innerText(),/q0 → q1/)
+  assert.match(await field('inspect').innerText(),/q1 → q0/)
+  await select(8)
+  await click('next')
+  await page.waitForTimeout(300)
+  await preview('lacos')
+  const step=await field('count').innerText()
+  // Reconstrói a lista que o aluno lê e compara com as cinco entradas da tabela.
+  for(const arrows of [5,3,5]){
+   assert.equal(await field('totals').innerText(),'5 transições · '+arrows+' setas')
+   await inspect(0)
+   const links=await page.locator('#inspect button').allTextContents()
+   assert.equal(links.length,arrows)
+   const expanded=links.flatMap(text=>{
+    const [pair,keys]=text.split(' · ')
+    return keys.replace('ler ','').split(' ou ').map(key=>pair+' '+key)
+   })
+   assert.deepEqual(expanded.sort(),['q0 → q0 (laço) “0”','q0 → q0 (laço) “1”','q0 → q1 “a”','q0 → q1 “b”','q0 → q1 ε (sem consumir símbolo)'].sort())
+   assert.equal(await field('count').innerText(),step)
+   await click('center')
+   await click('group')
+  }
   await select(7)
   await field('query').fill('999');await field('query').press('Enter')
   assert.match(await field('inspect').innerText(),/q999 · final/)
@@ -77,9 +103,9 @@ async function verify(){
   await click('animate')
   assert.equal(await field('animate').getAttribute('aria-label'),'Reproduzir')
   let count=0
-  for(let i=0;i<9;i++){
+  for(let i=0;i<10;i++){
    await select(i)
-   if(i===8)await page.keyboard.press('Escape')
+   if(i===9)await page.keyboard.press('Escape')
    for(const width of [320,390,768,1280]){
     await page.setViewportSize({width,height:850})
     for(const mode of ['dark','light']){

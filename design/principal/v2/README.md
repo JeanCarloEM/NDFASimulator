@@ -20,16 +20,16 @@ Proposta de 28/12/2026 para avaliação por Jean Carlo EM. A interface usa rotei
 
 | Área | Decisão e verificação |
 |---|---|
-| P7 · exemplos | Preservados os quatro históricos e o ciclo ε. Sufixo introduz memória finita. Divisibilidade por três liga estados a restos. O contador demonstra escala e diferença de um símbolo. São oito exemplos e um editor vazio. Conversão de expressão regular e pilha ficam fora desta experiência. |
+| P7 · exemplos | Preservados os quatro históricos e o ciclo ε. Sufixo introduz memória finita. Divisibilidade por três liga estados a restos. O contador demonstra escala e diferença de um símbolo. São nove exemplos e um editor vazio. Conversão de expressão regular e pilha ficam fora desta experiência. |
 | P8 e P14 · explicação | Cada passo associa símbolo, conjuntos de estados, destaque de arestas e motivo. O resultado só aparece no encerramento. Histórico em páginas de dez e barra com até onze posições visíveis. As frases ilustram os casos gravados. |
-| P9 e P15 · telas e temas | Painéis laterais acima de 1090 px. Em telas menores, o resumo acompanha o diagrama. Tabela paginada em vinte estados com rolagem local. Claro, escuro e automático, com cores aplicadas também ao canvas. Em Chrome, 9 cenários × 4 larguras (320, 390, 768 e 1280 px) × 2 temas sem transbordamento da página. Teste automático de alternância do sistema nos dois sentidos. |
+| P9 e P15 · telas e temas | Painéis laterais acima de 1090 px. Em telas menores, o resumo acompanha o diagrama. Tabela paginada em vinte estados com rolagem local. Claro, escuro e automático, com cores aplicadas também ao canvas. Em Chrome, 10 cenários × 4 larguras (320, 390, 768 e 1280 px) × 2 temas sem transbordamento da página. Teste automático de alternância do sistema nos dois sentidos. |
 | P13 · escala | Grade em faixas para o contador, atenuação de detalhes distantes, busca, recorte, deslocamento com setas e vista ampliada. Verificados q999, retorno, extremos, edição e histórico paginados. O contador é esparso. Mil estados com transições densas ainda exigem medição própria. |
 | P1–P3 e P11 · separação | O motor futuro fornecerá os quadros. A maquete apenas escolhe roteiros e realça ligações. A busca por número consulta a vista. A biblioteca não executa o autômato. |
 | P10 e P12 · escopo | Marca v1 ainda em revisão. Código novo MPL-2.0. Dados históricos e ativos de terceiros conservam seus termos. |
 
 ## Como identificar uma ligação · P22 e P23
 
-Toque ou clique no rótulo de uma seta para pausar e consultar origem, destino e condição. Pelo teclado, digite o número do estado na busca, pressione Enter e navegue pelas ligações com Tab. O laço de q1 identifica as alternativas 0 ou 1. Uma vírgula entre aspas é o próprio símbolo de leitura. ε aparece em arco tracejado separado. A seta de início indica onde começar. Na visão geral do contador, a legenda informa que todas as transições leem “a”.
+Toque ou clique no rótulo de uma seta para pausar e consultar origem, destino e condição. Pelo teclado, digite o número do estado na busca, pressione Enter e navegue pelas ligações com Tab. O exemplo [Laços e setas paralelas](lacos.png) mostra cinco transições. Em **Agrupar setas**, os laços de q0 passam a exibir 0 ou 1 no mesmo arco e as duas setas para q1 passam a exibir a ou b. ε permanece separado. **Separar setas** recupera as cinco setas sem avançar o passo. Uma vírgula entre aspas é o próprio símbolo de leitura. ε aparece em arco tracejado separado. A seta de início indica onde começar. Na visão geral do contador, a legenda informa que todas as transições leem “a”.
 
 ## Escolha técnica
 

@@ -32,7 +32,12 @@ const stories:any[]=[
  [['',['0,1'],true],['a',['0,1',''],false]],
  [['1101',['0','0','0','1','2'],true],['1010',['0','0','1','2','1'],false]],
  [['110',['0','1','0','0'],true],['101',['0','1','2','2'],false],['',['0'],true]],
- [['a'.repeat(999),seq,true],['a'.repeat(998),seq.slice(0,-1),false]],[]]
+ [['a'.repeat(999),seq,true],['a'.repeat(998),seq.slice(0,-1),false]],[],
+ [['01a',['0,1','0,1','0,1','1'],true],['b',['0,1','1'],true],['ab',['0,1','1',''],false],['',['0,1'],true]]]
+all.push(['01abε',[[0,0,1,1,1],['','','','','']],[1]])
+titles.push('Laços e setas paralelas')
+goals.push('Em q0, 0 e 1 voltam ao início. Para chegar a q1, leia a ou b, ou siga ε sem ler nada.')
+let grouped=false
 const word=el('word'),run=el('run'),canvas=el('cy'),system=matchMedia('(prefers-color-scheme: dark)')
 let model=0,rows:any[],cols:string[],finals:number[],initial=0,dirty=false,trace:string[]=[],pos=0,accepted=false
 let selected=0,local=false,cy:any,clock=0,pending=0,page=0,logStart=0
@@ -49,6 +54,8 @@ function styles():any[]{
  {selector:'node.start',style:{width:1,height:1,label:'','border-width':0,opacity:0}},
  {selector:'edge',style:{width:2.2,'curve-style':'bezier','control-point-step-size':70,'line-color':c('link'),'target-arrow-color':c('link'),'target-arrow-shape':'triangle','arrow-scale':1.15,label:'data(text)','text-events':'yes','font-family':'Arial','font-size':16,'font-weight':'bold','text-background-color':c('paper'),'text-background-opacity':1,'text-background-padding':4,'text-background-shape':'roundrectangle',color:c('ink'),'min-zoomed-font-size':0,'loop-direction':'-15deg','loop-sweep':'82deg'}},
  {selector:'edge.eps',style:{'line-style':'dashed','line-dash-pattern':[7,5]}},
+ {selector:'edge.loopTop',style:{'loop-direction':'0deg','loop-sweep':'76deg'}},
+ {selector:'edge.loopBottom',style:{'loop-direction':'180deg','loop-sweep':'76deg'}},
  {selector:'edge.picked',style:{'underlay-opacity':.18,'underlay-color':c('focus'),'underlay-padding':6}},
 
  {selector:'edge.used',style:{'line-color':c('accent'),'target-arrow-color':c('accent'),width:4,color:c('accent'),'text-background-color':c('soft')}},
@@ -97,6 +104,7 @@ function describe(edge:any){
 function graph(){
  cy?.destroy()
  const elements:any[]=[]
+ let transitions=0,arrows=0,canGroup=false
  rows.forEach((r,i)=>{
   elements.push({data:{id:'q'+i},position:coords(i),classes:finals.includes(i)?'final':''})
   if(dirty)return
@@ -106,14 +114,20 @@ function graph(){
    for(const q of String(r[j]).split(','))arcs.set(q,[...(arcs.get(q)||[]),key])
   })
   arcs.forEach((symbols,q)=>{
-   // Um arco espontâneo nunca empresta seu tracejado a uma alternativa de consumo.
-   for(const eps of [false,true]){
-    const keys=symbols.filter(key=>(key==='ε')===eps)
-    if(!keys.length)continue
+   // Só compactar alternativas de consumo deste par ordenado. ε tem arco próprio.
+   const consuming=symbols.filter(key=>key!=='ε')
+   canGroup ||= consuming.length>1
+   const groups=grouped&&consuming.length?[consuming]:consuming.map(key=>[key])
+   if(symbols.includes('ε'))groups.push(['ε'])
+   transitions+=symbols.length
+   arrows+=groups.length
+   groups.forEach((keys,k)=>{
+    const eps=keys[0]==='ε'
     const detour=([5,6].includes(model)&&i===2&&q==='0')||(model===2&&i===1&&q==='3')
     const text=keys.map(key=>condition(key)).join(' ou ')
-    elements.push({data:{id:'e'+i+'_'+q+(eps?'_eps':''),source:'q'+i,target:'q'+q,text,keys},classes:(eps?'eps ':'')+(detour?'detour':'')})
-   }
+    const loop=i===Number(q)&&groups.length===2?(k?'loopBottom':'loopTop'):''
+    elements.push({data:{id:'e'+i+'_'+q+'_'+k,source:'q'+i,target:'q'+q,text,keys},classes:[eps?'eps':'',detour?'detour':'',loop].join(' ').trim()})
+   })
   })
  })
  const start=coords(initial)
@@ -128,8 +142,22 @@ function graph(){
  cy.on('tap','node',(ev:any)=>{if(ev.target.id()!=='origin')inspect(Number(ev.target.id().slice(1)))})
  cy.on('tap','edge',(ev:any)=>inspectEdge(ev.target))
  el('common').hidden=model!==7||dirty
+ el('group').hidden=!canGroup
+ el('group').textContent=grouped?'Separar setas':'Agrupar setas'
+ el('totals').textContent=canGroup?transitions+' transições · '+arrows+' setas':''
+ el('totals').hidden=!canGroup
  el('size').textContent=rows.length.toLocaleString('pt-BR')+(rows.length===1?' estado':' estados')
  el('kind').textContent=dirty||model===8?'Rascunho':[1,5,6,7].includes(model)?'AFD':'AFND'
+}
+/** Apenas a projeção gráfica muda. Preserva a seleção e o quadro corrente. */
+el('group').onclick=()=>{
+ pause()
+ const picked=cy.$('node.picked').length?selected:null
+ grouped=!grouped
+ graph();scope();fit()
+ if(trace.length)highlight()
+ else notice('')
+ if(picked!==null)inspect(picked)
 }
 /** Limita a escala para preservar leitura e espaço das ferramentas sobre o mapa. */
 function fit(){
@@ -258,10 +286,10 @@ function show(i:number){
  }
  if(keep)steps.querySelector('[aria-current]').focus({preventScroll:true})
  const now=names(trace[pos]),from=pos?names(trace[pos-1]):'q0'
- const extra=model===4&&!pos?'q1':model===2&&[1,2].includes(pos)?'q3':model===3&&pos===2?'q1':model===3&&[5,7].includes(pos)?'q7':''
+ const extra=(model===4&&!pos)||(model===9&&trace[pos]==='0,1')?'q1':model===2&&[1,2].includes(pos)?'q3':model===3&&pos===2?'q1':model===3&&[5,7].includes(pos)?'q7':''
  const explanation=extra?' A transição ε alcança '+extra+' sem consumir símbolo.':''
  const caption=pos===end?(accepted?'Palavra aceita':'Palavra rejeitada'):pos?'Lemos “'+word.value[pos-1]+'”':'Antes da leitura'
- const reason=pos===end?(!trace[pos]?'O símbolo “'+word.value[pos-1]+'” não pertence ao alfabeto.':accepted?'A leitura terminou com pelo menos um estado final ativo.':'A leitura terminou sem um estado final ativo.'):
+ const reason=pos===end?(!trace[pos]?(model===9?'Não há saída de q1 para “b”.':'O símbolo “'+word.value[pos-1]+'” não pertence ao alfabeto.'):accepted?'A leitura terminou com pelo menos um estado final ativo.':'A leitura terminou sem um estado final ativo.'):
  model===0&&pos===2?'O símbolo 0 abre dois caminhos. q2 é final, mas ainda faltam símbolos.':
  !pos?'A seta indica o início. Vamos acompanhar os caminhos possíveis.':
  model===5?(trace[pos]==='1'?'O sufixo atual é 0. Um 1 completa o par 01.':trace[pos]==='2'?'O sufixo é 01. Outro símbolo ainda pode mudar isso.':'O último símbolo não inicia o par 01.'):
@@ -328,7 +356,7 @@ word.onkeydown=e=>{if(e.key==='Enter')play()}
 function loadModel(id:number){
  if(dirty&&!confirm('Descartar as alterações da tabela?'))return
  clearTrace('Use a tabela para criar um rascunho.');notice('')
- model=id;dirty=false;initial=0;page=0;selected=0;local=false
+ model=id;dirty=false;initial=0;page=0;selected=0;local=false;grouped=false
  const [abc,data,ends]=structuredClone(all[id])
  rows=data;finals=ends;cols=Array.from(abc);el('sigma').value=abc
  el('title').textContent=titles[id];el('goal').textContent=goals[id]
@@ -341,7 +369,7 @@ function loadModel(id:number){
   trace=first[1];accepted=first[2];show(id===0?2:id===7?498:0)
  }else openEditor()
 }
-for(const id of [5,6,1,0,4,2,3,7,8]){
+for(const id of [5,6,1,0,4,2,3,7,9,8]){
  const b=choice('options',titles[id],()=>loadModel(id))
  const detail=document.createElement('span');detail.textContent=goals[id];b.append(detail)
 }
