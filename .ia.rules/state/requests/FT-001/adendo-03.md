@@ -1,0 +1,1 @@
+O novo produto DEVERA ser MOL2.0 a licença do antigo permanece inalterada. Normatize isso.

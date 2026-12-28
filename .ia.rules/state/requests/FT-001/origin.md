@@ -2,3 +2,4 @@ Chat do solicitante de 28/12/2026 · FT-001 a FT-005 · SHA-256 UTF-8 LF do orig
 
 Adendo 01 · 28/12/2026 · FT-004 P11 · SHA-256 c2d4e144a67640da0cbe2ab10af3ce6572660394b846068b8e4d1e50beb139ab.
 Adendo 02 · 28/12/2026 · revisão LocalWorker · SHA-256 e1e7715e1b04b51a691572cb0de697aeae30c28c75773cc0370a231dfe38bdc7.
+Adendo 03 · 28/12/2026 · FT-006 · licença do produto principal · SHA-256 f350d138c2058c9333a346251d25cecdbcf2ad7374ff644101a46c99c656361e.
