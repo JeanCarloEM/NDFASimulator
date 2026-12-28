@@ -1,0 +1,32 @@
+[
+  {
+    "model": 0,
+    "word": "0",
+    "accepted": false
+  },
+  {
+    "model": 0,
+    "word": "1",
+    "accepted": false
+  },
+  {
+    "model": 0,
+    "word": "10",
+    "accepted": true
+  },
+  {
+    "model": 1,
+    "word": "",
+    "accepted": true
+  },
+  {
+    "model": 1,
+    "word": "0",
+    "accepted": false
+  },
+  {
+    "model": 1,
+    "word": "01",
+    "accepted": false
+  }
+]

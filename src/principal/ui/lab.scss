@@ -1,0 +1,798 @@
+/*! NDFASimulator · JeanCarloEM.com · SPDX-License-Identifier: MPL-2.0 · https://www.mozilla.org/MPL/2.0/ · Fontes: https://github.com/JeanCarloEM/NDFASimulator · github.com/JeanCarloEM/NDFASimulator · P12 */
+@font-face {
+  font-family: Manrope;
+  src: url(font/700.woff2);
+  font-weight: 700;
+}
+@font-face {
+  font-family: Manrope;
+  src: url(font/500.woff2);
+  font-weight: 500;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    500 16px/1.55 Manrope,
+    Arial,
+    sans-serif;
+  margin: auto;
+  color: var(--ink);
+  background: var(--bg);
+  --ink: #112842;
+  --accent: #00796b;
+  --bg: #f2f5f8;
+  --paper: white;
+  --line: #d5dfe7;
+  --muted: #496078;
+}
+.symbol {
+  width: 1.48em;
+  vertical-align: middle;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+.brand span span {
+  font-weight: 500;
+}
+a {
+  color: inherit;
+}
+small {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+.night {
+  --ink: #edf7ff;
+  --accent: #57e6c1;
+  --bg: #091828;
+  --paper: #132b42;
+  --line: #39546c;
+  --muted: #c2d3e3;
+  color: var(--ink);
+  background: var(--bg);
+}
+/*! NDFASimulator · JeanCarloEM.com · SPDX-License-Identifier: MPL-2.0 · https://www.mozilla.org/MPL/2.0/ · https://github.com/JeanCarloEM/NDFASimulator · P1–P27 · FT-005 */
+body {
+  --soft: #e2f5ee;
+  --dot: #c6d6de;
+  --link: #496481;
+  --focus: #925417;
+  --warm: #fff1dc;
+  font-size: 15px;
+}
+body.night {
+  color-scheme: dark;
+  --soft: #17433f;
+  --dot: #324e66;
+  --link: #b0c6df;
+  --focus: #ffd895;
+  --warm: #533c23;
+}
+[hidden] {
+  display: none !important;
+}
+nav,
+.row,
+footer,
+#find {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+nav,
+main {
+  width: min(1380px, 94%);
+  margin: auto;
+}
+nav {
+  min-height: 72px;
+  padding: 10px 0;
+}
+.brand {
+  font-size: 23px;
+}
+header,
+section,
+dialog {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+header {
+  border-width: 0 0 1px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+h1 {
+  font-size: clamp(24px, 2.6vw, 36px);
+  letter-spacing: -0.05em;
+  line-height: 1.25;
+  margin: 6px 0;
+}
+p,
+.legend,
+footer,
+#size {
+  color: var(--muted);
+}
+small,
+a {
+  color: var(--accent);
+}
+small {
+  font-size: 11px;
+}
+.intro {
+  margin: 24px 0;
+  gap: 16px;
+}
+button,
+select,
+input,
+wa-button::part(base) {
+  min-height: 42px;
+  min-width: 42px;
+  padding: 8px 13px;
+  border-radius: 11px;
+  font:
+    700 14px Manrope,
+    sans-serif;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+button,
+select,
+wa-button::part(base) {
+  cursor: pointer;
+}
+button,
+wa-button::part(base) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+button svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+  flex: none;
+}
+button:has(svg:only-child) {
+  padding: 8px;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+button:hover:not(:disabled),
+select:hover {
+  border-color: var(--accent);
+}
+button[aria-pressed="true"],
+#kind,
+#examples button {
+  color: var(--accent);
+  background: var(--soft);
+  border-color: transparent;
+}
+.primary,
+wa-button::part(base),
+#steps [aria-current] {
+  background: var(--accent);
+  color: var(--paper);
+  border-color: var(--accent);
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+input {
+  font:
+    16px Consolas,
+    monospace;
+  min-width: 0;
+  max-width: 100%;
+  accent-color: var(--accent);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(330px, 29vw, 410px);
+  gap: 18px;
+  align-items: start;
+}
+section,
+dialog {
+  border-radius: 20px;
+  min-width: 0;
+  overflow: hidden;
+}
+.tools,
+.legend,
+#player {
+  padding: 14px 18px;
+}
+#kind {
+  padding: 5px 10px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+#size,
+.legend,
+footer {
+  font-size: 13px;
+}
+#find {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  gap: 0;
+  padding-left: 10px;
+  flex-wrap: nowrap;
+  input {
+    width: 45px;
+    padding: 3px;
+    border: 0;
+    min-height: 36px;
+  }
+  button {
+    border: none;
+    min-height: 40px;
+  }
+}
+#map {
+  position: relative;
+  background: radial-gradient(var(--dot) 1px, transparent 1px) center/20px 20px;
+  height: clamp(300px, 39vh, 510px);
+  border-block: 1px solid var(--line);
+}
+#cy {
+  position: absolute;
+  inset: 0;
+  outline-offset: -4px;
+}
+.floating,
+#center {
+  position: absolute;
+  bottom: 12px;
+  box-shadow: 0 3px 14px #0011220c;
+}
+.floating {
+  left: 14px;
+  gap: 3px;
+}
+#center {
+  right: 14px;
+}
+.legend {
+  justify-content: center;
+  gap: 18px;
+  padding-block: 11px;
+}
+.legend i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+#scope {
+  font-weight: 700;
+  color: var(--accent);
+}
+#inspect {
+  font-size: 14px;
+  padding: 10px 18px;
+  background: var(--soft);
+  overflow-wrap: anywhere;
+  max-height: 90px;
+  overflow: auto;
+}
+#player {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 6px;
+}
+#steps {
+  gap: 5px;
+  flex-wrap: nowrap;
+  justify-content: center;
+}
+#steps button {
+  font:
+    700 17px Consolas,
+    monospace;
+  max-width: 68px;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+#steps .read {
+  color: var(--accent);
+  background: var(--soft);
+  border-color: transparent;
+}
+#seek {
+  width: 100%;
+  margin: 0;
+  min-height: 28px;
+  cursor: pointer;
+  padding: 0;
+}
+.playback .row {
+  gap: 5px;
+}
+.playback select {
+  padding-inline: 5px;
+}
+aside {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+aside section {
+  padding: 20px;
+}
+label {
+  font-weight: 700;
+}
+.try .row {
+  margin-top: 10px;
+}
+#word {
+  flex: 1;
+}
+#examples {
+  justify-content: start;
+  gap: 6px;
+}
+#examples button {
+  min-height: 34px;
+  font:
+    700 14px Consolas,
+    monospace;
+  padding: 5px 10px;
+}
+#msg h2 {
+  font-size: 23px;
+  margin: 5px 0;
+}
+#msg p {
+  font-size: 15px;
+  min-height: 44px;
+}
+#msg .flow {
+  font:
+    700 17px Consolas,
+    monospace;
+  border-radius: 12px;
+  background: var(--soft);
+  padding: 16px 10px;
+  text-align: center;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+  color: var(--accent);
+}
+#events {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+#events button,
+#records button {
+  justify-content: start;
+  display: grid;
+  grid-template-columns: 36px 45px auto;
+  gap: 6px;
+  text-align: left;
+  border: 0;
+  background: var(--bg);
+  font-size: 14px;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+#events .current,
+#records .current {
+  background: var(--soft);
+  color: var(--accent);
+}
+#history {
+  width: 100%;
+}
+footer {
+  margin: 20px 0;
+  justify-content: start;
+  gap: 14px;
+}
+footer span {
+  margin-right: auto;
+}
+dialog {
+  width: min(94%, 620px);
+  max-height: 90dvh;
+  padding: 22px;
+  overflow: auto;
+  form {
+    float: right;
+  }
+  h2 {
+    margin: 6px 0 22px;
+    font-size: 21px;
+  }
+  h3 {
+    margin: 18px 0 5px;
+  }
+  p,
+  .row {
+    margin: 12px 0;
+  }
+  button {
+    font-size: 14px;
+  }
+}
+dialog::backdrop {
+  background: #01142899;
+}
+#options,
+#records {
+  display: grid;
+  gap: 8px;
+}
+#options button {
+  display: block;
+  text-align: left;
+  font-size: 16px;
+  span {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+}
+#sigma {
+  display: block;
+  width: 100%;
+}
+.chips {
+  justify-content: start;
+}
+.scroll {
+  overflow: auto;
+  max-height: 36dvh;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: center;
+  font-size: 14px;
+}
+th {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  padding: 8px;
+}
+td {
+  padding: 4px;
+}
+td input {
+  width: 100%;
+  min-width: 60px;
+  text-align: center;
+}
+input:is([type="radio"], [type="checkbox"]) {
+  min-width: 20px;
+  min-height: 20px;
+  width: 20px;
+  vertical-align: middle;
+}
+body.wide {
+  overflow: hidden;
+}
+.wide #panel {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  #map {
+    flex: 1;
+    min-height: 200px;
+  }
+}
+@media (max-width: 1090px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  aside {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  #map {
+    height: 340px;
+  }
+}
+@media (max-width: 700px) {
+  body {
+    font-size: 14px;
+  }
+  nav {
+    min-height: 56px;
+    gap: 6px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  button,
+  select,
+  wa-button::part(base) {
+    padding: 7px 9px;
+    font-size: 13px;
+  }
+  nav .row,
+  .tools .row {
+    gap: 5px;
+  }
+  nav #help svg {
+    display: none;
+  }
+  .intro {
+    margin: 14px 0;
+    gap: 10px;
+  }
+  .intro .row {
+    width: 100%;
+  }
+  .intro button {
+    flex: 1;
+  }
+  .tools,
+  .legend,
+  #player,
+  aside section {
+    padding: 10px;
+  }
+  .tools {
+    gap: 6px;
+  }
+  .legend {
+    gap: 12px;
+    font-size: 12px;
+  }
+  #map {
+    height: clamp(250px, 37dvh, 330px);
+    background-size: 16px 16px;
+  }
+  .floating {
+    left: 7px;
+    bottom: 7px;
+  }
+  #center {
+    right: 7px;
+    bottom: 7px;
+  }
+  .layout,
+  aside {
+    gap: 12px;
+  }
+  aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .playback {
+    gap: 6px;
+  }
+  .playback .row {
+    gap: 3px;
+  }
+  #count {
+    font-size: 13px;
+  }
+  .tools > .row:last-child {
+    width: 100%;
+  }
+  #local {
+    flex: 1;
+  }
+  .tools #size {
+    font-size: 12px;
+  }
+  dialog {
+    padding: 14px;
+  }
+  #msg p {
+    min-height: 0;
+  }
+  footer {
+    gap: 8px;
+  }
+}
+@media (max-width: 470px) {
+  .playback .row {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .playback button {
+    flex: 1;
+  }
+  .playback select {
+    min-height: 34px;
+  }
+  nav .row {
+    justify-content: space-between;
+  }
+  #find input {
+    width: 38px;
+  }
+  #local svg {
+    display: none;
+  }
+}
+@media (max-width: 375px) {
+  nav .row {
+    gap: 4px;
+  }
+  .tools button {
+    padding-inline: 6px;
+  }
+  .legend {
+    gap: 8px;
+  }
+  .intro button {
+    font-size: 12px;
+  }
+  .intro .row {
+    gap: 5px;
+  }
+}
+
+#summary {
+  display: none;
+  background: var(--soft);
+  font-size: 14px;
+  padding: 10px 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1090px) {
+  #summary {
+    display: block;
+  }
+}
+@media (max-width: 700px) {
+  #map {
+    height: clamp(212px, 30dvh, 290px);
+  }
+  .legend {
+    padding-block: 6px;
+  }
+  .playback button {
+    min-height: 40px;
+  }
+  #player {
+    padding-block: 6px;
+  }
+  #steps button {
+    min-height: 34px;
+  }
+}
+.wide #summary {
+  display: block;
+}
+#inspect {
+  max-height: 150px;
+  scroll-padding: 6px;
+}
+#inspect button {
+  display: block;
+  margin: 6px 0;
+  padding: 8px 12px;
+  width: 100%;
+  text-align: left;
+}
+#common {
+  font-weight: 700;
+  color: var(--accent);
+}
+#totals {
+  font-weight: 700;
+  color: var(--accent);
+}
+#group {
+  font-size: 13px;
+  padding: 7px 10px;
+  background: var(--soft);
+  color: var(--accent);
+  border-color: transparent;
+}
+#theme {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: #eef2ff;
+  color: #344b85;
+  border-color: #dae3fa;
+  svg {
+    width: 19px;
+    height: 19px;
+  }
+  &:hover {
+    border-color: currentColor;
+  }
+}
+.night #theme {
+  color: #ffda82;
+  background: #293647;
+  border-color: #495769;
+}
+.follow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.follow input {
+  margin: 0;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #theme {
+    transition:
+      background-color 0.2s,
+      border-color 0.2s;
+  }
+  #theme svg {
+    animation: reveal 0.2s ease-out;
+  }
+  @keyframes reveal {
+    from {
+      transform: rotate(-25deg) scale(0.85);
+    }
+  }
+}
+
+progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+#msg,
+.flow,
+#summary,
+td,
+th {
+  overflow-wrap: anywhere;
+}
+#steps button {
+  overflow: hidden;
+}
+#hint {
+  color: var(--ink);
+}
+#inspect:focus-visible {
+  outline-offset: -4px;
+}
+#steps button[aria-current] {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
