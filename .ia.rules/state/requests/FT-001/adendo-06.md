@@ -1,0 +1,1 @@
+Cada aresta deve identificar o tipo de conexão, assim como o original fazia 
