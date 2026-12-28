@@ -4,4 +4,4 @@
 
 O [RCF legado](_RCF/legado/RCF.md) rege exclusivamente docs/legado, cópia imutável da implementação 0.221 de 2017. Seus limites não vinculam a evolução da principal. Os caminhos históricos docs/* na rastreabilidade referem-se à árvore anterior à separação, hoje sob docs/legado/*, exceto CNAME.
 
-FT-001 a FT-016 · [origem](.ia.rules/state/requests/FT-001/request.md).
+FT-001 a FT-017 · [origem](.ia.rules/state/requests/FT-001/request.md).

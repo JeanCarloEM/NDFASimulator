@@ -40,3 +40,7 @@ A marca v1 e a interface v2 foram aprovadas nos adendos 09 a 11. O plano anterio
 - Os 79 arquivos destinados à principal foram comparados com a construção antes do envio. Os blobs em docs/legado coincidem com f624c65:docs, exceto o CNAME que continua na raiz de publicação. O acesso legado, seu RCF e LICENSE ficaram intactos.
 - Pages confirmou a compilação de 5c18056. Em src/principal, node tests/live.mjs verificou no domínio HTTPS a aceitação, a troca de tema, os metadados e doze imagens com MIME e dimensões, o manual e o acesso ao legado.
 - P9 segue em homologação. Testes em Chrome desktop com toque e telas emuladas não comprovam conformidade WCAG 2.2 AA integral, comportamento em Android físico, leitor de tela, zoom nativo a 200% ou outros navegadores.
+
+## FT-017 · Apresentação pública
+
+O adendo 12 amplia P7 e P12. Apresentar propósito e autoria antes da demonstração, manter acesso imediato ao laboratório e incluir navegação de projeto e licença. Conferir avisos com o grafo do pacote entregue e gerar texto local completo. Validar links, temas, larguras, teclado e execução antes e depois da publicação. Preservar núcleo, marca e legado.

@@ -447,6 +447,20 @@
       "sentenceSha256": "af9aef95ea6bd63b563607fdb2124db07c577eab756de07c0a060c5afddf88f7",
       "state": "synchronized",
       "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "docs/index.html",
+        "docs/principal/avisos.txt"
+      ],
+      "commit": "",
+      "ft": "FT-017",
+      "id": "8e6b8abc0d25c175d0ed0a2e",
+      "line": 110,
+      "rcf": "_RCF/principal/RCF.md",
+      "sentenceSha256": "8f63ada4de78a4dc93426b047fdc38ada7d3cde317a097fad39d9a593c6ff954",
+      "state": "pending",
+      "syncCommit": ""
     }
   ]
 }

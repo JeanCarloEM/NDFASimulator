@@ -1,2 +1,2 @@
-FT-005|status=aguarda-validacao|origem=FT-001
-Principal publicada em c922965 e testada no domínio. Evidências em state/contexts/FT-001/master.md. P9 pendente de homologação em Android físico, leitor de tela, zoom real a 200% e outros navegadores.
+FT-017|status=em-desenvolvimento|origem=FT-001/adendo-12.md
+Aplicar P28 à apresentação, demo e créditos da principal. Ver state/contexts/FT-001/master.md.
