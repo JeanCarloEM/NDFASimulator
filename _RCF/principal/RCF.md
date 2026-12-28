@@ -45,8 +45,9 @@ P10. Após aprovação da identidade, a principal DEVE usar símbolo quadrado e 
 | Coluna 🐙, um arco até final | um consumo |
 | Binário 10, 11, 1x | aceita, rejeita, rejeita na posição 2 |
 | Paridade 0011 e 01 | aceita e rejeita |
+| Alternar binário → paridade → binário | substituir tabela inteira (3 → 4 → 3 estados), preservar resultados de carregamento isolado |
 | Moeda 12,34 e 12,3 | aceita e rejeita |
-| E-mail a1@b2.co e a1@ | aceita e rejeita, sem prometer validação de endereços reais |
+| E-mail a1@b2.info, a1@b2.co e a1@ | aceita as duas primeiras e rejeita a última, sem prometer validação de endereços reais |
 
 Medir simulação de cadeia ε cíclica com 10 mil estados e modelo binário com 10 mil símbolos. Registrar tempo, memória e dispositivo. O custo por fecho é limitado pelos estados e arcos visitados, sem duplicação por ramo. Separar custo do histórico e desenho. Comparar quatro modelos com a base de transição e justificar divergências pelos itens P4–P6.
 
