@@ -30,7 +30,7 @@ P8. O laboratório DEVE permitir executar uma palavra inclusive vazia, reiniciar
 
 P9. A UI DEVE atender WCAG 2.2 AA, temas claro e escuro, teclado e toque, foco visível e anúncio de resultados. De 320 px até desktop, sem rolagem horizontal da página, permitir rolagem localizada de tabelas e grafos, com texto equivalente. Validar zoom de 200%, Chrome Android e navegadores desktop atuais. A execução longa deve indicar andamento e permitir cancelamento sem perder a edição. [3dc1ef8]
 
-P10. Após aprovação da identidade, a principal DEVE usar símbolo quadrado e assinatura tipográfica do manual aprovado, em cor, preto, branco e cinza. Entregar vetores, modelos 3D e imagens raster após confirmação dos formatos. Gerar favicon 16/32, ícones 180/192/512, símbolo e assinatura com larguras 512/1024/2048 proporcionais, título, descrição, URL canônica, Open Graph, cartões sociais e dados estruturados WebApplication com logo e image. Verificar URLs absolutas, MIME, dimensões e texto alternativo. Não modificar o legado. [PENDENTE-CODIGO]
+P10. Após aprovação da identidade, a principal DEVE usar símbolo quadrado e assinatura tipográfica do manual aprovado, em cor, preto, branco e cinza. Entregar vetores, modelos 3D e imagens raster após confirmação dos formatos. Gerar favicon 16/32, ícones 180/192/512, símbolo e assinatura com larguras 512/1024/2048 proporcionais, título, descrição, URL canônica, Open Graph, cartões sociais e dados estruturados WebApplication com logo e image. Verificar URLs absolutas, MIME, dimensões e texto alternativo. Não modificar o legado. [32f76b7]
 
 ## Casos mínimos de homologação
 
