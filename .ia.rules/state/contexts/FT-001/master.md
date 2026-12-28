@@ -15,3 +15,4 @@ FT-009 · base e496c71 · adendo 05. P1–P3 isolam o domínio, mas não elimina
 Adendo 06 · base e496c71 · FT-010 e FT-011. O legado reúne símbolos por par em regex.js e escreve trans[from][to] em draw.js. Completar a v2 com rótulos inequívocos, inspeção e texto acessível, sem executar o autômato.
 FT-011 · Chrome, 72 cenários de refluxo e testes de ligação no laboratório v2. Toque no rótulo do laço q1 e clique no arco q0 → q1 mantiveram o passo 2 de 4. Conferidas as classes Δ e ω, o literal vírgula, o ciclo ε, a busca de q999 e o acesso por teclado. Nenhuma publicação da interface.
 Adendo 07 · base 2bdf97f · FT-012 e FT-013. A v2 agrupava automaticamente todo par de consumo. Acrescentar vista individual e agrupamento opcional, sem alterar o núcleo ou o legado.
+Adendo 08 · FT-014 e FT-015. Simplificar troca manual sem remover preferência automática. Vistas de laços individuais e agrupados da FT-013 preservadas.

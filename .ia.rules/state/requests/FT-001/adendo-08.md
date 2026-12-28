@@ -1,0 +1,1 @@
+A alternância de claro/escuro deve ser simplificada com ícone de sol/lua, mantendo-se refinado, bonito e elegante l.
