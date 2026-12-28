@@ -27,11 +27,15 @@ Proposta de 28/12/2026 para avaliação por Jean Carlo EM. A interface usa rotei
 | P1–P3 e P11 · separação | O motor futuro fornecerá os quadros. A maquete apenas escolhe roteiros e realça ligações. A busca por número consulta a vista. A biblioteca não executa o autômato. |
 | P10 e P12 · escopo | Marca v1 ainda em revisão. Código novo MPL-2.0. Dados históricos e ativos de terceiros conservam seus termos. |
 
+## Como identificar uma ligação · P22 e P23
+
+Toque ou clique no rótulo de uma seta para pausar e consultar origem, destino e condição. Pelo teclado, digite o número do estado na busca, pressione Enter e navegue pelas ligações com Tab. O laço de q1 identifica as alternativas 0 ou 1. Uma vírgula entre aspas é o próprio símbolo de leitura. ε aparece em arco tracejado separado. A seta de início indica onde começar. Na visão geral do contador, a legenda informa que todas as transições leem “a”.
+
 ## Escolha técnica
 
 A v1 desenhava cada curva em SVG e crescia horizontalmente. A v2 usa [Cytoscape.js 3.35.1](https://github.com/cytoscape/cytoscape.js/releases/tag/v3.35.1) sob [MIT](Cytoscape-LICENSE.txt). A [API de visualização](https://js.cytoscape.org/) reúne seleção, toque, zoom, vizinhança e estilos direcionais. As posições dos exemplos são predefinidas para evitar que o desenho salte a cada passo. [Sigma.js](https://www.sigmajs.org/) é outra opção para grafos grandes com WebGL e Graphology. Não há comparação cronometrada entre bibliotecas. A preferência por Cytoscape decorre dos controles disponíveis e dos testes deste protótipo.
 
-O pacote JS completo passou de 176.716 para 645.656 bytes (44.823 para 195.089 com gzip local). Esse custo inclui a biblioteca e as novas interações. Antes de publicar, reavaliar carregamento e desempenho em Android de entrada. A tabela e o histórico oferecem leitura alternativa ao canvas. Ainda faltam leitor de tela, aparelhos físicos, validação com estudantes, grafos densos arbitrários e homologação.
+O pacote JS completo passou de 176.716 para 646.711 bytes (44.823 para 195.454 com gzip local). Esse custo inclui a biblioteca e as novas interações. Antes de publicar, reavaliar carregamento e desempenho em Android de entrada. A tabela e o histórico oferecem leitura alternativa ao canvas. Ainda faltam leitor de tela, aparelhos físicos, validação com estudantes, grafos densos arbitrários e homologação.
 
 ## Reprodução
 

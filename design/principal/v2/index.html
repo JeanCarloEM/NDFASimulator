@@ -19,8 +19,8 @@
 <div class="row floating"><button id="minus" data-icon="minus" aria-label="Reduzir"></button><button id="fit" title="Ajustar à tela" aria-label="Ajustar à tela" data-icon="fit"></button><button id="plus" data-icon="plus" aria-label="Ampliar"></button></div>
 <button id="center" data-icon="center">Ativos</button>
 </div>
-<div class="row legend"><span>→ Inicial</span><span>◎ Final</span><span><i></i> Ativo</span><span>┄ ε</span><span id="scope"></span></div>
-<div id="inspect" role="status" hidden></div>
+<div class="row legend"><span>→ Inicial</span><span>◎ Final</span><span><i></i> Ativo</span><span>┄ ε sem consumo</span><span id="common" hidden>Todas as transições leem “a”</span><span id="scope"></span></div>
+<div id="inspect" role="status" tabindex="-1" hidden></div>
 <div id="summary"></div><div id="player">
 <div id="steps" class="row" aria-label="Posições da palavra"></div>
 <input id="seek" type="range" min="0" aria-label="Ir ao passo">
@@ -46,7 +46,7 @@
 <dialog id="log"><form method="dialog"><button>Fechar</button></form><h2>Histórico</h2><p>Cada linha mostra o símbolo lido e os estados alcançados. Selecione uma linha para rever o passo.</p><div id="records"></div><div class="row"><button id="earlier">Anteriores</button><button id="later">Seguintes</button></div></dialog>
 <dialog id="guide"><form method="dialog"><button>Fechar</button></form><h2>Como ler o grafo</h2>
 <h3>1 · Comece na seta</h3><p>Um estado guarda o que a máquina sabe até aqui. Um estado ativo indica onde ela pode estar após a leitura até este ponto. A seta de entrada marca o início. O círculo duplo marca um estado final. Chegar a ele antes de ler tudo ainda não garante a aceitação.</p>
-<h3>2 · Siga os símbolos</h3><p>Cada seta indica uma transição. Leia a palavra da esquerda para a direita. Um laço volta ao mesmo estado. Uma seta ε pode ser seguida sem ler um símbolo.</p>
+<h3>2 · Siga os símbolos</h3><p>Leia a palavra da esquerda para a direita. O rótulo da seta indica o que ler. “0 ou 1” aceita qualquer um desses símbolos em um passo. Um laço volta ao mesmo estado. A seta tracejada ε não consome símbolo. Selecione uma seta para ver a condição ou procure o número do estado e use Tab e Enter para escolher a ligação.</p>
 <h3>3 · Compare os caminhos</h3><p>Em um autômato finito determinístico (AFD), cada estado tem no máximo um destino por símbolo. Em um autômato finito não determinístico (AFND), o mesmo símbolo pode levar a vários destinos. Acompanhe todos os caminhos possíveis ao mesmo tempo. Um caminho sem saída termina, mas os outros continuam.</p>
 <h3>4 · Confira o último passo</h3><p>A palavra é aceita se, depois da leitura completa, ao menos um estado ativo for final. A palavra vazia (ε) não contém símbolos. Verifique os estados alcançáveis sem ler nada. ∅ indica que nenhum estado continua ativo.</p>
 <h3>Atalhos e símbolos</h3><p>Δ indica dígitos de 0 a 9. α indica letras de A a Z, maiúsculas ou minúsculas. ω inclui ambos. O símbolo literal tem prioridade, seguido da classe específica e de ω.</p>

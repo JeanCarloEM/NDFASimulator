@@ -88,3 +88,6 @@ body.wide{overflow:hidden}
 @media(max-width:1090px){#summary{display:block}}
 @media(max-width:700px){#map{height:clamp(212px,30dvh,290px)}.legend{padding-block:6px}.playback button{min-height:40px}#player{padding-block:6px}#steps button{min-height:34px}}
 .wide #summary{display:block}
+#inspect{max-height:150px;scroll-padding:6px}
+#inspect button{display:block;margin:6px 0;padding:8px 12px;width:100%;text-align:left}
+#common{font-weight:700;color:var(--accent)}

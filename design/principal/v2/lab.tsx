@@ -47,12 +47,14 @@ function styles():any[]{
  {selector:'node.active.final',style:{'border-color':c('paper'),'outline-width':2,'outline-color':c('accent')}},
  {selector:'node.picked',style:{'outline-color':c('focus'),'outline-width':4,'outline-offset':6}},
  {selector:'node.start',style:{width:1,height:1,label:'','border-width':0,opacity:0}},
- {selector:'edge',style:{width:2.2,'curve-style':'bezier','control-point-step-size':70,'line-color':c('link'),'target-arrow-color':c('link'),'target-arrow-shape':'triangle','arrow-scale':1.15,label:'data(text)','font-family':'Arial','font-size':16,'font-weight':'bold','text-background-color':c('paper'),'text-background-opacity':1,'text-background-padding':4,'text-background-shape':'roundrectangle',color:c('ink'),'min-zoomed-font-size':10,'loop-direction':'-15deg','loop-sweep':'82deg'}},
- {selector:'edge.eps',style:{'line-style':'dashed'}},
+ {selector:'edge',style:{width:2.2,'curve-style':'bezier','control-point-step-size':70,'line-color':c('link'),'target-arrow-color':c('link'),'target-arrow-shape':'triangle','arrow-scale':1.15,label:'data(text)','text-events':'yes','font-family':'Arial','font-size':16,'font-weight':'bold','text-background-color':c('paper'),'text-background-opacity':1,'text-background-padding':4,'text-background-shape':'roundrectangle',color:c('ink'),'min-zoomed-font-size':0,'loop-direction':'-15deg','loop-sweep':'82deg'}},
+ {selector:'edge.eps',style:{'line-style':'dashed','line-dash-pattern':[7,5]}},
+ {selector:'edge.picked',style:{'underlay-opacity':.18,'underlay-color':c('focus'),'underlay-padding':6}},
+
  {selector:'edge.used',style:{'line-color':c('accent'),'target-arrow-color':c('accent'),width:4,color:c('accent'),'text-background-color':c('soft')}},
  {selector:'edge.detour',style:{'curve-style':'unbundled-bezier','control-point-distances':[-164],'control-point-weights':[.5]}},
  {selector:'node.overview',style:{'background-color':c('link'),'border-width':0}},
- {selector:'edge.overview',style:{width:12,'target-arrow-shape':'none'}},
+ {selector:'edge.overview',style:{width:12,'min-zoomed-font-size':10,'target-arrow-shape':'none'}},
  {selector:'node.overview.active,node.overview.picked',style:{'background-color':c('accent'),'underlay-color':c('accent'),'underlay-padding':115,'underlay-opacity':.42}},
  {selector:'.muted',style:{display:'none'}}
  ]
@@ -77,6 +79,20 @@ function coords(i:number){
  const span=n>25?50:6,band=Math.floor(i/span)
  return {x:(band%2?span-1-i%span:i%span)*175,y:band*(n>25?225:160)}
 }
+/** Rótulos curtos no grafo e equivalentes verbais na consulta. */
+function condition(key:string,verbose=false){
+ const classes:Record<string,string>={Δ:'dígito de 0 a 9',α:'letra de A a Z ou a a z',ω:'letra de A a Z, de a a z ou dígito de 0 a 9',ε:'sem consumir símbolo'}
+ if(classes[key])return verbose?key+' ('+classes[key]+')':key
+ if(key===' ')return 'espaço'
+ return verbose||['.',',','-','_','@'].includes(key)?'“'+key+'”':key
+}
+/** Identifica o par ordenado, o laço e todas as alternativas sem avaliar a entrada. */
+function describe(edge:any){
+ const from=edge.source().id(),to=edge.target().id()
+ if(edge.id()==='start')return 'Início em '+to+' · a seta inicial não consome símbolo.'
+ const label=edge.data('keys').map((s:string)=>condition(s,true)).join(' ou ')
+ return from+' → '+to+(from===to?' (laço)':'')+' · '+(edge.hasClass('eps')?'':'ler ')+label
+}
 /** Organiza os arcos declarados pelo exemplo. Nunca interpreta texto livre como uma máquina. */
 function graph(){
  cy?.destroy()
@@ -89,10 +105,19 @@ function graph(){
    if(r[j]===''||r[j]==null)return
    for(const q of String(r[j]).split(','))arcs.set(q,[...(arcs.get(q)||[]),key])
   })
-  arcs.forEach((keys,q)=>elements.push({data:{id:'e'+i+'_'+q,source:'q'+i,target:'q'+q,text:keys.join(', '),keys},classes:(keys.includes('ε')?'eps ':'')+(([5,6].includes(model)&&i===2&&q==='0')||(model===2&&i===1&&q==='3')?'detour':'')}))
+  arcs.forEach((symbols,q)=>{
+   // Um arco espontâneo nunca empresta seu tracejado a uma alternativa de consumo.
+   for(const eps of [false,true]){
+    const keys=symbols.filter(key=>(key==='ε')===eps)
+    if(!keys.length)continue
+    const detour=([5,6].includes(model)&&i===2&&q==='0')||(model===2&&i===1&&q==='3')
+    const text=keys.map(key=>condition(key)).join(' ou ')
+    elements.push({data:{id:'e'+i+'_'+q+(eps?'_eps':''),source:'q'+i,target:'q'+q,text,keys},classes:(eps?'eps ':'')+(detour?'detour':'')})
+   }
+  })
  })
  const start=coords(initial)
- elements.push({data:{id:'origin'},classes:'start',position:{x:start.x-102,y:start.y}},{data:{id:'start',source:'origin',target:'q'+initial,text:'',keys:[]}})
+ elements.push({data:{id:'origin'},classes:'start',position:{x:start.x-102,y:start.y}},{data:{id:'start',source:'origin',target:'q'+initial,text:'Início',keys:[]}})
  cy=cytoscape({container:canvas,elements,style:styles(),layout:{name:'preset',fit:false},minZoom:.015,maxZoom:2.6,autoungrabify:true,autounselectify:true,pixelRatio:Math.min(2,devicePixelRatio)})
  let compact=false
  // Em escala reduzida, reforça os contornos e o estado em estudo.
@@ -101,6 +126,8 @@ function graph(){
   if(distant!==compact){compact=distant;cy.elements().not('.start').toggleClass('overview',compact)}
  })
  cy.on('tap','node',(ev:any)=>{if(ev.target.id()!=='origin')inspect(Number(ev.target.id().slice(1)))})
+ cy.on('tap','edge',(ev:any)=>inspectEdge(ev.target))
+ el('common').hidden=model!==7||dirty
  el('size').textContent=rows.length.toLocaleString('pt-BR')+(rows.length===1?' estado':' estados')
  el('kind').textContent=dirty||model===8?'Rascunho':[1,5,6,7].includes(model)?'AFD':'AFND'
 }
@@ -133,15 +160,25 @@ function scope(){
  el('scope').textContent=local?'Recorte · '+hidden+' ocultos':''
  if(local)fit()
 }
+/** A inspeção pausa o roteiro e preserva a posição, inclusive no mapa distante. */
+function inspectEdge(edge:any){
+ pause()
+ cy.$('.picked').removeClass('picked')
+ edge.addClass('picked')
+ if(cy.zoom()<.65)focusNode(Number(edge.target().id().slice(1)))
+ notice(describe(edge))
+}
 /** Exibe as ligações da seleção também como texto acessível. */
 function inspect(i:number){
+ pause()
  if(!Number.isInteger(i)||i<0||i>=rows.length){notice('Use um número entre 0 e '+(rows.length-1)+'.');return}
  selected=i;el('query').value=i
  cy.$('.picked').removeClass('picked')
  const n=cy.$id('q'+i);n.addClass('picked')
  if(local)scope();else focusNode(i)
- const links=n.connectedEdges().filter((e:any)=>e.id()!=='start').map((e:any)=>e.source().id()+' — '+e.data('text')+' → '+e.target().id())
- notice('q'+i+(i===initial?' · inicial':'')+(finals.includes(i)?' · final':'')+'   |   '+(links.join('   ·   ')||'Sem ligações exibidas.'))
+ const links=n.connectedEdges().filter((e:any)=>e.id()!=='start')
+ notice('q'+i+(i===initial?' · inicial':'')+(finals.includes(i)?' · final':'')+(links.length?'':' · Sem ligações exibidas.'))
+ links.forEach((edge:any)=>choice('inspect',describe(edge),()=>{inspectEdge(edge);el('inspect').focus()}))
 }
 /** Mensagem de seleção ou busca inválida. */
 function notice(s:string){el('inspect').hidden=!s;el('inspect').textContent=s}
