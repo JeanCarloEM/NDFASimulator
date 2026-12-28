@@ -1,0 +1,1 @@
+Execute usando local worker. Enquanto implementa, faça sempre análise e avaliações auto crítica, aprimorando e reinando sempre que identificado oportunidades.

@@ -1,0 +1,1 @@
+Sim, marca v1 em SVG e OBJ, com PNG para o site

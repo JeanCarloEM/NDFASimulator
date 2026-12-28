@@ -17,3 +17,14 @@ FT-011 · Chrome, 72 cenários de refluxo e testes de ligação no laboratório 
 Adendo 07 · base 2bdf97f · FT-012 e FT-013. A v2 agrupava automaticamente todo par de consumo. Acrescentar vista individual e agrupamento opcional, sem alterar o núcleo ou o legado.
 Adendo 08 · FT-014 e FT-015. Simplificar troca manual sem remover preferência automática. Vistas de laços individuais e agrupados da FT-013 preservadas.
 FT-013 e FT-015 · Chrome local, 80 combinações de largura, cenário e tema. Comparação das cinco transições nas vistas individual, compactada e restaurada com passo preservado. Sol e lua verificados via toque, clique e teclado. A opção do sistema permanece no rodapé. Revisão visual de lacos.png e celular.png. Sem publicação do protótipo.
+
+## Aprovação e plano de execução · 28/12/2026
+
+Solicitante aprovou interface v2 (FT-004/008/011/013/015) e marca v1 (FT-002) na revisão c130d85, adendos 09–11. Formatos SVG, OBJ e PNG. Implementação FT-005, precedida pela FT-016. Escopo exclusivo da principal.
+
+1. Fixar P27 e revisar a rastreabilidade. LocalWorker contribui com cenários de teste sob revisão do supervisor.
+2. Implementar núcleo e contrato. Conferir Unicode, ε cíclico, paridade, classes, erros e escala isoladamente.
+3. Injetar adaptador e integrar a interface aprovada com o motor, cancelamento e histórico. Conferir fronteiras e exemplos reais.
+4. Produzir identidade e variantes, metadados e favicon. Validar arquivos e dimensões.
+5. Construir fora de docs, inspecionar em navegador e confrontar escopo, resultados e acessibilidade. Corrigir regressões antes de projetar a entrega no Pages. Conferir os blobs legados contra f624c65 e a versão pública após push.
+6. Registrar evidências, limitações, sincronização do RCF e estado Git. A cada fase revisar falhas, ajustar, retestar e enviar commits isolados.

@@ -1,0 +1,1 @@
+Aprovo. Planejar cada etapa de implementação de forma integrada. O núcleo, ao contrário dos demais, por servir como uma ilustração de aprendizado DEVE ser densamenta comentado para que alunos consigam compreende bem o que está acontecendo, porque e para que. Normatize, implemente, faça continuamente commits e push mantendo a árvore git limpa. Publiquei.
