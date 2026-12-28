@@ -28,3 +28,15 @@ Solicitante aprovou interface v2 (FT-004/008/011/013/015) e marca v1 (FT-002) na
 4. Produzir identidade e variantes, metadados e favicon. Validar arquivos e dimensões.
 5. Construir fora de docs, inspecionar em navegador e confrontar escopo, resultados e acessibilidade. Corrigir regressões antes de projetar a entrega no Pages. Conferir os blobs legados contra f624c65 e a versão pública após push.
 6. Registrar evidências, limitações, sincronização do RCF e estado Git. A cada fase revisar falhas, ajustar, retestar e enviar commits isolados.
+
+## FT-005 · Entrega e verificação de 28/12/2026
+
+A marca v1 e a interface v2 foram aprovadas nos adendos 09 a 11. O plano anterior foi executado em a6ec10c, 5c3509b, 148dd20, 259bde4, 6d2b213 e c922965. Sincronização do RCF em 5c18056 com 34 vínculos materiais. O RCF do legado permanece independente.
+
+- LocalWorker eae19caf-8e27-4c5c-9704-ec1b048b523d encontrou divergência de proprietário Git. Sem alterar a confiança global, o trabalho prosseguiu com análise em 65024bc1-28bf-4dc5-be79-68c3d240257b. Dos seis casos revisados, corrigimos a expectativa para a palavra 1 no primeiro modelo, pois q1 não é final. Os casos estão em src/principal/tests/casos.json.
+- Em src/principal, npm run check e npm test passaram. Seis testes cobrem o motor, a fronteira do worker e as dependências, incluindo um ciclo com dez mil estados e, em teste separado, dez mil consumos. A leitura didática adicional compara 10 e 11. A recompilação manteve os artefatos idênticos.
+- A construção gerou 36 PNGs com dimensões verificadas, dez SVGs e dez pares OBJ/MTL com índices válidos e duas faces por aresta. Unimos os traços sobrepostos das letras e isolamos os índices de cada sólido. Não há certificação para impressão 3D.
+- Chrome local com toque emulado passou nas 80 combinações de cenário, largura e tema. A suíte de navegador inspeciona q999, cinco transições em cinco e três setas, ε, cancelamento, editor, erro localizado, provedor incompatível, resposta tardia e falha técnica. O teste do componente consulta o botão interno. A troca de tema evita perda temporária de contraste.
+- Os 79 arquivos destinados à principal foram comparados com a construção antes do envio. Os blobs em docs/legado coincidem com f624c65:docs, exceto o CNAME que continua na raiz de publicação. O acesso legado, seu RCF e LICENSE ficaram intactos.
+- Pages confirmou a compilação de 5c18056. Em src/principal, node tests/live.mjs verificou no domínio HTTPS a aceitação, a troca de tema, os metadados e doze imagens com MIME e dimensões, o manual e o acesso ao legado.
+- P9 segue em homologação. Testes em Chrome desktop com toque e telas emuladas não comprovam conformidade WCAG 2.2 AA integral, comportamento em Android físico, leitor de tela, zoom nativo a 200% ou outros navegadores.

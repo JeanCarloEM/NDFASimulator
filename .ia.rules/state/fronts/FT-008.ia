@@ -1,2 +1,2 @@
-FT-008|status=aguarda-aprovacao|origem=FT-001/adendo-04.md
-Após FT-007, avaliar laboratório v2 em design/principal/v2/index.html e README.md. Apenas protótipo. Ver contextos de teste em .ia.rules/state/contexts/FT-001/master.md.
+FT-008|status=aprovada|origem=FT-001/adendo-04.md
+Laboratório v2 aprovado na base c130d85. Evidências e execução em state/contexts/FT-001/master.md, FT-005.

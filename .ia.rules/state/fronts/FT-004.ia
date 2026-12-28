@@ -1,2 +1,2 @@
-FT-004|status=aguarda-aprovacao|origem=FT-001
-A versão em avaliação é a v2 da FT-008. A v1 permanece como referência histórica. Ver state/contexts/FT-001/master.md.
+FT-004|status=aprovada|origem=FT-001
+Laboratório v2 aprovado na base c130d85. Evidências e execução em state/contexts/FT-001/master.md, FT-005.

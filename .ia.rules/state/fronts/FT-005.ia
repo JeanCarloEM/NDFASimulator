@@ -1,2 +1,2 @@
-FT-005|status=em-desenvolvimento|origem=FT-001
-Executar plano integrado em state/contexts/FT-001/master.md. Adendos 09 a 11 aprovam UI v2 e marca v1 na base c130d85.
+FT-005|status=aguarda-validacao|origem=FT-001
+Principal publicada em c922965 e testada no domínio. Evidências em state/contexts/FT-001/master.md. P9 pendente de homologação em Android físico, leitor de tela, zoom real a 200% e outros navegadores.
