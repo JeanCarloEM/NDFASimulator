@@ -27,7 +27,7 @@ try {
   await page.locator("#credits").tap();
   await page.getByRole("dialog", { name: "Créditos e licenças" }).waitFor();
   const url = await page
-    .locator('#licenses a[href$="avisos.txt"]')
+    .locator('#licenses a[href*="avisos.txt"]')
     .evaluate((a) => a.href);
   const notices = await page.request.get(url);
   assert.equal(notices.status(), 200);

@@ -8,13 +8,14 @@ import { build } from "esbuild";
 const root = path.resolve("preview");
 let replacement;
 const server = http.createServer((req, res) => {
-  if (replacement && req.url === "/principal/lab.js") {
+  const pathname = new URL(req.url ?? "/", "http://127.0.0.1").pathname;
+  if (replacement && pathname === "/principal/lab.js") {
     res.setHeader("Content-Type", "text/javascript");
     return res.end(replacement);
   }
   const file = path.resolve(
     root,
-    "." + (req.url === "/" ? "/index.html" : req.url),
+    "." + (pathname === "/" ? "/index.html" : pathname),
   );
   if (
     !file.startsWith(root + path.sep) ||
@@ -81,6 +82,15 @@ async function verify() {
     }
     await page.waitForTimeout(250);
     await preview("laboratorio");
+    for (const [selector, attr] of [
+      ["script[src]", "src"],
+      ["link[rel=stylesheet]", "href"],
+      ["#licenses a[href*='avisos.txt']", "href"],
+    ])
+      assert.match(
+        await page.locator(selector).getAttribute(attr),
+        /\?v=[0-9a-f]{16}$/,
+      );
     const repo = page.getByRole("link", { name: "Repositório no GitHub" });
     assert.equal(
       await repo.getAttribute("href"),

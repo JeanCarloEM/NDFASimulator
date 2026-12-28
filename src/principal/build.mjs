@@ -2,6 +2,7 @@
 import { build } from "esbuild";
 import { compile } from "sass";
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 process.chdir(fileURLToPath(new URL(".", import.meta.url)));
 const dir = "preview/principal";
@@ -104,10 +105,21 @@ fs.writeFileSync(
 const metadata = fs.existsSync("ui/metadata.html")
   ? fs.readFileSync("ui/metadata.html", "utf8")
   : "";
+// Pages pode manter o JS anterior em cache depois de publicar o HTML novo.
+// Referenciar cada conteúdo por uma URL estável evita misturar versões.
+function versioned(path) {
+  const hash = createHash("sha256")
+    .update(fs.readFileSync("preview/" + path))
+    .digest("hex");
+  return path + "?v=" + hash.slice(0, 16);
+}
 fs.writeFileSync(
   "preview/index.html",
   fs
     .readFileSync("ui/index.html", "utf8")
-    .replace("<!-- metadata -->", metadata),
+    .replace("<!-- metadata -->", metadata)
+    .replaceAll("principal/lab.js", versioned("principal/lab.js"))
+    .replaceAll("principal/lab.css", versioned("principal/lab.css"))
+    .replaceAll("principal/avisos.txt", versioned("principal/avisos.txt")),
 );
 if (fs.existsSync("brand/build.mjs")) await import("./brand/build.mjs");
