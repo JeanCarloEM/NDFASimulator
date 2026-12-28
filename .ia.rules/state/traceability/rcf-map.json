@@ -1,0 +1,84 @@
+{
+  "format": "agents-rcf-trace/v1",
+  "schema": 1,
+  "entries": [
+    {
+      "artifacts": [
+        "docs/index.html"
+      ],
+      "commit": "d7c8b9276ad5bd48f2317bdf53d982f5a9d3586d",
+      "ft": "FT-001",
+      "id": "6f99d4442f7ccc21f2c83732",
+      "line": 7,
+      "rcf": "_RCF/legado/RCF.md",
+      "sentenceSha256": "3955eed8fd98e9adee942f14702e4c40573409077da2338a43fce1ff07008948",
+      "state": "synchronized",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "docs/index.html"
+      ],
+      "commit": "d7c8b9276ad5bd48f2317bdf53d982f5a9d3586d",
+      "ft": "FT-001",
+      "id": "931360012e3f6c3643959237",
+      "line": 9,
+      "rcf": "_RCF/legado/RCF.md",
+      "sentenceSha256": "3391f3212acc92205c65f6bb47836dde8f79241adc9064fd7ea75750a4eb2f8a",
+      "state": "synchronized",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "docs/index.html"
+      ],
+      "commit": "d7c8b9276ad5bd48f2317bdf53d982f5a9d3586d",
+      "ft": "FT-001",
+      "id": "810bf1531f202100ee9a5079",
+      "line": 11,
+      "rcf": "_RCF/legado/RCF.md",
+      "sentenceSha256": "de22a65a7b78c3ee6c5c09aba05222dda3011b1a4f5a25facb2fe0bdc742f5cb",
+      "state": "synchronized",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "docs/index.html"
+      ],
+      "commit": "d7c8b9276ad5bd48f2317bdf53d982f5a9d3586d",
+      "ft": "FT-001",
+      "id": "4ed54ebc76b8af176161c0ea",
+      "line": 15,
+      "rcf": "_RCF/legado/RCF.md",
+      "sentenceSha256": "c61882b22e630ccb0e3cd0a5238d4278b1f7db2ef235b5bec2283144146eaa11",
+      "state": "synchronized",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "docs/index.html"
+      ],
+      "commit": "d7c8b9276ad5bd48f2317bdf53d982f5a9d3586d",
+      "ft": "FT-001",
+      "id": "03d454d6084514315abd3a62",
+      "line": 17,
+      "rcf": "_RCF/legado/RCF.md",
+      "sentenceSha256": "a59614fe559b19be6fc9dcc599446ce9870d4399dc4f7500c328df44e694b020",
+      "state": "synchronized",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "docs/index.html"
+      ],
+      "commit": "d7c8b9276ad5bd48f2317bdf53d982f5a9d3586d",
+      "ft": "FT-001",
+      "id": "e59808d403e32170ff5225cc",
+      "line": 19,
+      "rcf": "_RCF/legado/RCF.md",
+      "sentenceSha256": "d5339a2c31913069d5ff74acb5cf8e5032ff8f18de186c28749e12455b81c7e8",
+      "state": "synchronized",
+      "syncCommit": ""
+    }
+  ]
+}
