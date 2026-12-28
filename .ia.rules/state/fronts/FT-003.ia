@@ -1,0 +1,2 @@
+FT-003 · Origem FT-001 · RCF.md · Plano em ../contexts/FT-001/master.md
+Segregar publicação a partir de FT-001. Garantir mesmos blobs, CNAME e escolha explícita sem compartilhar implementação.
