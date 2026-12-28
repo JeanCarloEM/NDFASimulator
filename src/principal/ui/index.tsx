@@ -113,7 +113,7 @@ export function mount(provider?: Provider) {
   );
   let grouped = false;
   let result: Extract<Result, { ok: true }> | undefined,
-    steps: Step[] = [];
+    steps: readonly Step[] = [];
   let outgoing: Arc[][] = [];
   let modified = false;
   /** O símbolo gravado pelo motor já corresponde a um ponto de código. */
@@ -1033,6 +1033,7 @@ export function mount(provider?: Provider) {
       );
     word.value = samples[id][0] ?? "";
     run.disabled = !ready;
+    run.setAttribute("aria-disabled", String(!ready));
     if (!ready) clearTrace(unavailable);
     else if (id !== 8) play(id === 0 ? 2 : id === 7 ? 498 : 0);
     else if (!el("editor").open) openEditor();
@@ -1189,3 +1190,5 @@ export function mount(provider?: Provider) {
     if (trace.length && !cy.$(".picked").length) show(pos);
   }).observe(canvas);
 }
+
+

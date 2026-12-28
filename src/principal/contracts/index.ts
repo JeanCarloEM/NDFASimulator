@@ -8,19 +8,23 @@ export type RequestData = {
   readonly word: string;
 };
 /** O índice da coluna identifica a condição, mesmo quando dois arcos ligam o mesmo par. */
-export type Arc = { from: number; column: number; to: number };
+export type Arc = {
+  readonly from: number;
+  readonly column: number;
+  readonly to: number;
+};
 /** Fotografia após i símbolos. Em i=0 ainda não houve consumo. */
 export type Step = {
-  index: number;
-  symbol: string;
-  direct: number[];
-  epsilon: number[];
-  active: number[];
-  used: Arc[];
+  readonly index: number;
+  readonly symbol: string;
+  readonly direct: readonly number[];
+  readonly epsilon: readonly number[];
+  readonly active: readonly number[];
+  readonly used: readonly Arc[];
 };
 /** Diagnósticos são dados localizáveis. Índices começam em zero, exceto a posição humana na palavra. */
 export type Invalid = {
-  ok: false;
+  readonly ok: false;
   code:
     | "unicode"
     | "duplicate"
@@ -29,22 +33,22 @@ export type Invalid = {
     | "final"
     | "shape"
     | "destination";
-  row: number;
-  column: number;
-  position: number;
+  readonly row: number;
+  readonly column: number;
+  readonly position: number;
 };
 /** Um veredito só existe para uma definição válida. O motivo explica a parada. */
 export type Result =
   | Invalid
   | {
-      ok: true;
-      kind: "AFD" | "AFD parcial" | "AFND";
-      columns: string[];
-      arcs: Arc[];
-      steps: Step[];
-      accepted: boolean;
-      reason: "accepted" | "nonfinal" | "outside" | "empty";
-      position: number;
+      readonly ok: true;
+      readonly kind: "AFD" | "AFD parcial" | "AFND";
+      readonly columns: readonly string[];
+      readonly arcs: readonly Arc[];
+      readonly steps: readonly Step[];
+      readonly accepted: boolean;
+      readonly reason: "accepted" | "nonfinal" | "outside" | "empty";
+      readonly position: number;
     };
 
 /** A versão cobre somente os dados da fronteira. Não há importação do motor. */

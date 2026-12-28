@@ -757,11 +757,6 @@ body.wide {
   cursor: pointer;
 }
 @media (prefers-reduced-motion: no-preference) {
-  #theme {
-    transition:
-      background-color 0.2s,
-      border-color 0.2s;
-  }
   #theme svg {
     animation: reveal 0.2s ease-out;
   }
