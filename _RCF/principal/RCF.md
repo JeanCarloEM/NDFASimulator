@@ -84,3 +84,9 @@ P20. A integração DEVE identificar cada solicitação, distinguir cancelamento
 ### Aceite da arquitetura
 
 P21. A entrega DEVE verificar o grafo de dependências dos fontes e artefatos e reprovar qualquer ligação proibida por P16, inclusive por intermediário. A suíte exercita o núcleo isolado sem navegador, a UI sem o motor usando respostas controladas e a composição real com os mesmos casos de homologação deste RCF. Para cada caso, comparar entrada intacta, diagnóstico ou resultado, motivos, posições, arcos e passos da chamada direta com os recebidos pela UI. Incluir troca de provedor, versão incompatível, resposta fora de ordem, cancelamento e navegação no histórico sem nova chamada. A aprovação isolada de cada parte não comprova integração. [PENDENTE-CODIGO]
+
+## Identificação das transições · adendo 06
+
+P22. Cada aresta de transição DEVE identificar origem, direção, destino e condição de leitura, inclusive em laços e sentidos opostos. Exibir no arco o literal, a classe (Δ, α ou ω) ou ε. Distinguir pontuação e espaço de separadores. Agrupar alternativas de consumo apenas para o mesmo par ordenado, com disjunção explícita e todas as condições preservadas. Exibir ε em arco próprio tracejado, sem consumir símbolo. A seta de início não é uma transição. O realce usa os arcos informados pelo núcleo conforme P19 e não depende só da cor. [PENDENTE-CODIGO]
+
+P23. A visualização DEVE permitir consultar a descrição completa por toque, ponteiro e teclado, nos dois temas, sem avançar a leitura. Ao reduzir a escala, evitar sobreposição, conservar a identificação das condições por legenda quando comum a todas as arestas e permitir recuperar o rótulo de cada conexão por inspeção e ampliação. Conferir laço com 0 ou 1, pontuação, classes, ciclo ε, transições paralelas com e sem consumo e consulta de q998 → q999 no contador. [PENDENTE-CODIGO]

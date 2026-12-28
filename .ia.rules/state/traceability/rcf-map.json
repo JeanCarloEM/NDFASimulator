@@ -369,6 +369,32 @@
       "sentenceSha256": "255c381dfaa7e5ef970e2a987ca867583d9f536254282a5dd6c7cbdcce823c33",
       "state": "pending",
       "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/principal/ui/index.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-010",
+      "id": "ac0cbec150bc0b9644c890e5",
+      "line": 90,
+      "rcf": "_RCF/principal/RCF.md",
+      "sentenceSha256": "c56f5ce0e58b012623bb1120477bcd6e2f9a9743eccc917787290a5850c41e97",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/principal/ui/index.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-010",
+      "id": "25bb1ba0c33c5fade0ef0600",
+      "line": 92,
+      "rcf": "_RCF/principal/RCF.md",
+      "sentenceSha256": "4a8d87fc8916ab004aea49207e42b0fb5408b4a203d2fa0945b06448152bbd3f",
+      "state": "pending",
+      "syncCommit": ""
     }
   ]
 }
