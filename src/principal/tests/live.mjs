@@ -15,6 +15,34 @@ try {
   const response = await page.goto(origin + "?revisao=" + Date.now());
   assert.equal(response.status(), 200);
   await page.waitForSelector("#count", { timeout: 12000 });
+  const repo = page.getByRole("link", { name: "Repositório no GitHub" });
+  assert.equal(
+    await repo.getAttribute("href"),
+    "https://github.com/JeanCarloEM/NDFASimulator",
+  );
+  assert.ok(await repo.locator("svg").isVisible());
+  assert.equal(await page.innerText("h1"), "Simulador de autômatos finitos");
+  assert.match(await page.innerText(".byline"), /Jean Carlo EM/);
+  assert.match(await page.innerText(".byline"), /MPL-2.0/);
+  await page.locator("#credits").tap();
+  await page.getByRole("dialog", { name: "Créditos e licenças" }).waitFor();
+  const url = await page
+    .locator('#licenses a[href$="avisos.txt"]')
+    .evaluate((a) => a.href);
+  const notices = await page.request.get(url);
+  assert.equal(notices.status(), 200);
+  assert.match(notices.headers()["content-type"], /^text\/plain/);
+  const text = await notices.text();
+  for (const label of [
+    "Cytoscape Consortium",
+    "Fonticons, Inc.",
+    "Manrope",
+    "Google LLC",
+    "A Beautiful Site",
+  ])
+    assert.ok(text.includes(label), label);
+  await page.keyboard.press("Escape");
+  await page.locator(".jump").tap();
   await page.locator("#last").tap();
   assert.match(await page.innerText("#msg"), /aceita/);
   await page.locator("#theme").tap();
@@ -67,7 +95,7 @@ try {
     "legado/index.html",
   );
   console.log(
-    "Pages verificado. Simulação, tema, URL canônica, dados estruturados, 12 imagens, manual e acesso ao legado.",
+    "Pages verificado. Apresentação, créditos, avisos, simulação, tema, URL canônica, dados estruturados, 12 imagens, manual e acesso ao legado.",
   );
 } finally {
   await browser.close();

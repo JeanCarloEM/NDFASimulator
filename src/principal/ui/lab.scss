@@ -1047,3 +1047,54 @@ footer.site-footer {
     column-gap: 7px;
   }
 }
+
+.jump {
+  display: none;
+}
+@media (max-width: 1090px) {
+  .intro .jump {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    font-size: 13px;
+    font-weight: 700;
+    text-underline-offset: 4px;
+  }
+  #word {
+    scroll-margin-top: 90px;
+  }
+}
+@media (max-width: 440px) {
+  .intro .row button svg {
+    display: none;
+  }
+  .intro .row button {
+    padding-inline: 4px;
+  }
+  .intro .jump {
+    font-size: 12px;
+  }
+}
+@media (min-width: 1091px) and (max-height: 960px) {
+  .mast nav {
+    min-height: 60px;
+    padding: 7px 0;
+  }
+  .product {
+    padding: 12px 0 10px;
+  }
+  .branches {
+    max-height: 120px;
+  }
+  .intro {
+    margin: 14px 0;
+  }
+  #map {
+    height: clamp(290px, 36vh, 355px);
+  }
+  .tools,
+  #player {
+    padding-block: 10px;
+  }
+}
