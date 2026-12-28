@@ -1,4 +1,4 @@
-/*! NDFASimulator · JeanCarloEM.com · CC BY-SA 4.0+ / LGPL 3+ · github.com/JeanCarloEM/NDFASimulator · RCF principal P4–P11 · protótipo FT-004 */
+/*! NDFASimulator · JeanCarloEM.com · SPDX-License-Identifier: MPL-2.0 · https://www.mozilla.org/MPL/2.0/ · Fontes: https://github.com/JeanCarloEM/NDFASimulator · github.com/JeanCarloEM/NDFASimulator · RCF principal P4–P11 · protótipo FT-004 */
 import '@awesome.me/webawesome/dist/components/button/button.js'
 import {faPlay} from '@fortawesome/free-solid-svg-icons'
 import models from './modelos.json'
