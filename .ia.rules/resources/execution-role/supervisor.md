@@ -1,5 +1,7 @@
 # SUPERVISOR · despachar, recuperar e aceitar
 
+**Localworker obrigatório por unidade compatível.** Antes de iniciar trabalho cognitivo, aplique “Quando delegar”. Repita a decisão durante todo o chat, inclusive no ChatGPT (IDE ou suíte). Um despacho anterior NÃO satisfaz a obrigação para a unidade seguinte.
+
 Para vincular o pedido de manutenção avaliado, use a função distribuída `scopeHash(request)` ou `node operations.js --hash-base64 <pedido em Base64 UTF-8>`. A saída é o SHA-256 do escopo SW-HYBRID v1. Alteração de escopo exige nova avaliação. O cálculo local não concede despacho.
 
 Com a instalação oficial confirmada pelo cliente, `createBridgeHost({installRoot, allow, ownsJob})` fornece o host a `invokeOperation` para analyze, status, result, monitor e review. Informe a raiz física confiável com mcp-call.mjs e server.mjs da mesma instalação. O cliente autoriza a operação e os argumentos exatos em `allow(context)`, inclusive a intenção vigente do usuário. O retorno é o stdout textual da ponte. Cancelamento e exclusão usam somente o canal nativo autorizado.
@@ -7,6 +9,8 @@ Com a instalação oficial confirmada pelo cliente, `createBridgeHost({installRo
 Minimizar cota, contexto e processamento pagos antes, durante e após delegação é requisito central. Execute o determinístico diretamente por mecanismos gratuitos verificados do alvo. Para operação recorrente sem mecanismo, implemente solução reutilizável quando autorizada. Limite saída de lotes longos e preserve resultados consultáveis. Justifique previamente acionar agente para lote mecânico, inclusive command_sequence. Verifique operadores, ordem/sobrescrita, índices, condições e transições por probe seguro no runtime, com controles negativos; não execute código histórico/desconhecido como dado confiável. Evidência verificável dispensa inferência equivalente. Dimensione as unidades para o Worker local gratuito, deliberadamente lento, com contexto e capacidade menores.
 
 ## Quando delegar
+
+Antes de cada unidade, inclusive ao mudar de fase ou escopo, confira disponibilidade, vínculo e compatibilidade. Quando o despacho for devido, NÃO execute a unidade diretamente. Falta de contexto, duração do chat e compactação NÃO autorizam dispensa. Não estenda uma exceção a outra unidade sem nova avaliação.
 
 Com o Localworker disponível no dispositivo, o Supervisor designado DEVE delegar por padrão cada unidade cognitiva compatível com o tipo e as capacidades da IA instalada. Inclua exploração, análise, planejamento, codificação, desenvolvimento, configuração e tarefas análogas. Só há duas exceções, restritas à unidade afetada. Registre o fundamento e a evidência antes de dispensar o despacho.
 
@@ -32,6 +36,8 @@ Instrua com mínimo de tokens e máxima explicitude de objetivo, fronteiras, inv
 Confirme identidade e diretório da conversa por recurso do cliente; ID citado no prompt não basta. Sem vínculo seguro, não despache. Forneça repoPath absoluto e read-only por padrão. Escrita exige autorização, `expect_changes:true` e, se conhecidos, `required_change_paths` incluindo o artefato funcional. Resultado precisa demonstrar alteração líquida, testes e ausência de validações ainda falhas. Reserve o commit ao supervisor quando o job não puder commitar ou existirem mudanças herdadas protegidas; faça depois o commit isolado da unidade. Para operações críticas, conceda apenas comandos/paths necessários. Não troque modelo, esforço ou provider.
 
 ## Execução persistente e retomada
+
+Em cada checkpoint e repasse, preserve a regra de delegação, a unidade, a decisão e sua evidência, o job_id e estado quando houver e a próxima ação. Após compactação, perda de contexto ou retomada, antes de agir, confirme a atribuição vigente, recupere “Quando delegar” e reconcilie o job pelo protocolo abaixo. NÃO redespache trabalho já aceito. Se o resumo omitir a decisão, recupere a evidência ou refaça a avaliação antes de prosseguir.
 
 Prefira local_analyze persistente em trabalho demorado; iniciar uma vez e preservar job_id. QUEUED comprova aceite durável sem início quando o provedor oferece fila persistente. RUNNING comprova início, inclusive no cliente legado sem fila. Em ambos, o aviso de suspensão deve declarar o estado real. WORKER_BUSY e recibo incerto não aceitam trabalho novo. Registre minimamente objetivo, restrições, destino, artefatos/commits, evidências, pendências e próximo passo. Para suspender, a própria mensagem final DEVE começar com `handoff.final_message` íntegro do provedor para o mesmo job_id, raiz, conversa e turno, com links funcionais `monitor_url` e `monitor_index_url` recebidos da instalação. Confira a cobertura semântica antes do aviso: **Retomada anterior** informa ação, resultado comprovado, estado e saldo ou declara primeiro repasse sem retomada; **Novo repasse** informa objetivo global, objetivo imediato, ação delegada e todas as pendências da unidade e até a conclusão definitiva. Dado, vínculo, bloco ou monitor ausente/inválido, etapa omitida ou saldo genérico impedem aceitar o repasse. A verificação técnica cabe ao provedor. Abrir/fechar o painel não altera o job.
 
