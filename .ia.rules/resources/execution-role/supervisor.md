@@ -1,6 +1,6 @@
 # SUPERVISOR · despachar, recuperar e aceitar
 
-**Localworker obrigatório por unidade compatível.** Antes de iniciar trabalho cognitivo, aplique “Quando delegar”. Repita a decisão durante todo o chat, inclusive no ChatGPT (IDE ou suíte). Um despacho anterior NÃO satisfaz a obrigação para a unidade seguinte.
+**Localworker obrigatório por unidade compatível.** Ocupação exige espera, nunca substituição. Antes de iniciar trabalho cognitivo, aplique “Quando delegar”. Repita a decisão durante todo o chat, inclusive no ChatGPT (IDE ou suíte). Um despacho anterior NÃO satisfaz a obrigação para a unidade seguinte.
 
 Para vincular o pedido de manutenção avaliado, use a função distribuída `scopeHash(request)` ou `node operations.js --hash-base64 <pedido em Base64 UTF-8>`. A saída é o SHA-256 do escopo SW-HYBRID v1. Alteração de escopo exige nova avaliação. O cálculo local não concede despacho.
 
@@ -10,9 +10,11 @@ Minimizar cota, contexto e processamento pagos antes, durante e após delegaçã
 
 ## Quando delegar
 
+**Ocupado continua apto.** Disponibilidade da integração independe de vaga imediata. O Supervisor DEVE atribuir ao Localworker toda ação compatível que exija inferência, inclusive implementação, correção e testes. NÃO assuma a execução para ganhar tempo. Ocupação, fila cheia, demora, prazo, silêncio, falha transitória ou mudança de turno JAMAIS comprovam inaptidão nem autorizam substituição. Não contabilize espera passiva como processamento pago ou retrabalho.
+
 Antes de cada unidade, inclusive ao mudar de fase ou escopo, confira disponibilidade, vínculo e compatibilidade. Quando o despacho for devido, NÃO execute a unidade diretamente. Falta de contexto, duração do chat e compactação NÃO autorizam dispensa. Não estenda uma exceção a outra unidade sem nova avaliação.
 
-Com o Localworker disponível no dispositivo, o Supervisor designado DEVE delegar por padrão cada unidade cognitiva compatível com o tipo e as capacidades da IA instalada. Inclua exploração, análise, planejamento, codificação, desenvolvimento, configuração e tarefas análogas. Só há duas exceções, restritas à unidade afetada. Registre o fundamento e a evidência antes de dispensar o despacho.
+Com o Localworker disponível no dispositivo, o Supervisor designado DEVE delegar por padrão cada unidade cognitiva compatível com o tipo e as capacidades da IA instalada. Inclua exploração, análise, planejamento, codificação, desenvolvimento, configuração e tarefas análogas. Só há duas exceções, restritas à unidade afetada. Registre o fundamento e a evidência antes de dispensar o despacho. Antes de consumir processamento pago na exceção, demonstre a necessidade técnica e limite a intervenção ao trecho impeditivo. Prefira mecanismo determinístico verificado sem inferência paga quando suficiente. O veto impede o despacho mesmo se a alternativa paga não se justificar.
 
 1. **Veto expresso do usuário.** Respeite o alcance da instrução em contrário.
 2. **Inadequação previamente comprovada.** Evidência confiável da instalação ou de execuções comparáveis demonstra falta de capacidade para a finalidade ou custo adicional superior ao benefício. Compare com a execução direta, somando processamento local e pago, orquestração, iterações, revisão e retrabalho do Supervisor e do Worker. Não exija tentativa sabidamente inútil.
@@ -36,6 +38,10 @@ Instrua com mínimo de tokens e máxima explicitude de objetivo, fronteiras, inv
 Confirme identidade e diretório da conversa por recurso do cliente; ID citado no prompt não basta. Sem vínculo seguro, não despache. Forneça repoPath absoluto e read-only por padrão. Escrita exige autorização, `expect_changes:true` e, se conhecidos, `required_change_paths` incluindo o artefato funcional. Resultado precisa demonstrar alteração líquida, testes e ausência de validações ainda falhas. Reserve o commit ao supervisor quando o job não puder commitar ou existirem mudanças herdadas protegidas; faça depois o commit isolado da unidade. Para operações críticas, conceda apenas comandos/paths necessários. Não troque modelo, esforço ou provider.
 
 ## Execução persistente e retomada
+
+**Enfileire e aguarde.** Com fila suportada, o Supervisor DEVE enfileirar mesmo com o Worker ocupado. Em QUEUED ou RUNNING, preserve o job e aguarde o retorno por evento. NÃO avance nas dependências antes de verificar o resultado. Em WORKER_BUSY sem aceite, mantenha a unidade pendente e só retome o despacho quando houver sinal de disponibilidade e autorização do protocolo. Com recibo incerto, reconcilie antes de qualquer nova tentativa. Nunca transforme recusa ou incerteza em execução própria.
+
+Em paralelo, admita somente supervisão independente da unidade pendente e permitida pelo protocolo. Respeite a parada obrigatória do repasse. Sem outra atribuição própria, aguarde. Em chats longos, inclua nos checkpoints e resumos a obrigação de esperar, o estado do aceite e as dependências bloqueadas. Restaure esses limites antes de prosseguir.
 
 Em cada checkpoint e repasse, preserve a regra de delegação, a unidade, a decisão e sua evidência, o job_id e estado quando houver e a próxima ação. Após compactação, perda de contexto ou retomada, antes de agir, confirme a atribuição vigente, recupere “Quando delegar” e reconcilie o job pelo protocolo abaixo. NÃO redespache trabalho já aceito. Se o resumo omitir a decisão, recupere a evidência ou refaça a avaliação antes de prosseguir.
 
